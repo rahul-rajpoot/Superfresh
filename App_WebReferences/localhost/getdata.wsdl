@@ -1,0 +1,493 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetMails">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="regNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMailsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMailsResult" type="tns:ArrayOfMail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfMail">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Mail" nillable="true" type="tns:Mail" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Mail">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="msgID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="msgType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="msgSubject" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fromRegNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="toRegNo" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="brid" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="msgDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Message" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="activeFlag" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="seen" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="display" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddAnnouncement">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AnID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="AnnText" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddAnnouncementResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddAnnouncementResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnnouncement">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="annID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAnnouncementResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAnnouncementResult" type="tns:ArrayOfMail" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteAnnouncement">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AnID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteAnnouncementResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="DeleteAnnouncementResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEpin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sePinID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="count" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetEpinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetEpinResult" type="tns:ArrayOfEpin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfEpin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Epin" nillable="true" type="tns:Epin" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Epin">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="epinID" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="epinNumber" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="epinCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="gDate" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SePinID" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="RegNo" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="kid" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddEpin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Quantity" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddEpinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddEpinResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetKit">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="kid" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="kitType" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetKitResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetKitResult" type="tns:ArrayOfKit" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfKit">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Kit" nillable="true" type="tns:Kit" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Kit">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="kID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="kitType" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="kitCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="kitDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="kitPrice" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="kitPV" type="s:decimal" />
+          <s:element minOccurs="1" maxOccurs="1" name="boardBV" type="s:decimal" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetMem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LoginID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMemResult" type="tns:ArrayOfMember" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfMember">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="Member" nillable="true" type="tns:Member" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="Member">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="regNo" type="s:long" />
+          <s:element minOccurs="0" maxOccurs="1" name="memCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="randomID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Loginid" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fullName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="regDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="address" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="oCountry" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="oState" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="oCity" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="pinCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="mobileNo" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="emailID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="transPass" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="active" type="s:boolean" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="SellEpin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sellBy" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="reqID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LoginID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Name" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Location" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="State" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Address" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="KCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Quantity" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="payMode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="payDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="payNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="payBank" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SellEpinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SellEpinResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetMailsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMails" />
+  </wsdl:message>
+  <wsdl:message name="GetMailsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddAnnouncementSoapIn">
+    <wsdl:part name="parameters" element="tns:AddAnnouncement" />
+  </wsdl:message>
+  <wsdl:message name="AddAnnouncementSoapOut">
+    <wsdl:part name="parameters" element="tns:AddAnnouncementResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetAnnouncementSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAnnouncement" />
+  </wsdl:message>
+  <wsdl:message name="GetAnnouncementSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAnnouncementResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteAnnouncementSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteAnnouncement" />
+  </wsdl:message>
+  <wsdl:message name="DeleteAnnouncementSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteAnnouncementResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetEpinSoapIn">
+    <wsdl:part name="parameters" element="tns:GetEpin" />
+  </wsdl:message>
+  <wsdl:message name="GetEpinSoapOut">
+    <wsdl:part name="parameters" element="tns:GetEpinResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddEpinSoapIn">
+    <wsdl:part name="parameters" element="tns:AddEpin" />
+  </wsdl:message>
+  <wsdl:message name="AddEpinSoapOut">
+    <wsdl:part name="parameters" element="tns:AddEpinResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetKitSoapIn">
+    <wsdl:part name="parameters" element="tns:GetKit" />
+  </wsdl:message>
+  <wsdl:message name="GetKitSoapOut">
+    <wsdl:part name="parameters" element="tns:GetKitResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMemSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMem" />
+  </wsdl:message>
+  <wsdl:message name="GetMemSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMemResponse" />
+  </wsdl:message>
+  <wsdl:message name="SellEpinSoapIn">
+    <wsdl:part name="parameters" element="tns:SellEpin" />
+  </wsdl:message>
+  <wsdl:message name="SellEpinSoapOut">
+    <wsdl:part name="parameters" element="tns:SellEpinResponse" />
+  </wsdl:message>
+  <wsdl:portType name="getdataSoap">
+    <wsdl:operation name="GetMails">
+      <wsdl:input message="tns:GetMailsSoapIn" />
+      <wsdl:output message="tns:GetMailsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddAnnouncement">
+      <wsdl:input message="tns:AddAnnouncementSoapIn" />
+      <wsdl:output message="tns:AddAnnouncementSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAnnouncement">
+      <wsdl:input message="tns:GetAnnouncementSoapIn" />
+      <wsdl:output message="tns:GetAnnouncementSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAnnouncement">
+      <wsdl:input message="tns:DeleteAnnouncementSoapIn" />
+      <wsdl:output message="tns:DeleteAnnouncementSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEpin">
+      <wsdl:input message="tns:GetEpinSoapIn" />
+      <wsdl:output message="tns:GetEpinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddEpin">
+      <wsdl:input message="tns:AddEpinSoapIn" />
+      <wsdl:output message="tns:AddEpinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetKit">
+      <wsdl:input message="tns:GetKitSoapIn" />
+      <wsdl:output message="tns:GetKitSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMem">
+      <wsdl:input message="tns:GetMemSoapIn" />
+      <wsdl:output message="tns:GetMemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SellEpin">
+      <wsdl:input message="tns:SellEpinSoapIn" />
+      <wsdl:output message="tns:SellEpinSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="getdataSoap" type="tns:getdataSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetMails">
+      <soap:operation soapAction="http://tempuri.org/GetMails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAnnouncement">
+      <soap:operation soapAction="http://tempuri.org/AddAnnouncement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnnouncement">
+      <soap:operation soapAction="http://tempuri.org/GetAnnouncement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAnnouncement">
+      <soap:operation soapAction="http://tempuri.org/DeleteAnnouncement" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEpin">
+      <soap:operation soapAction="http://tempuri.org/GetEpin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEpin">
+      <soap:operation soapAction="http://tempuri.org/AddEpin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetKit">
+      <soap:operation soapAction="http://tempuri.org/GetKit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMem">
+      <soap:operation soapAction="http://tempuri.org/GetMem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SellEpin">
+      <soap:operation soapAction="http://tempuri.org/SellEpin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="getdataSoap12" type="tns:getdataSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetMails">
+      <soap12:operation soapAction="http://tempuri.org/GetMails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAnnouncement">
+      <soap12:operation soapAction="http://tempuri.org/AddAnnouncement" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAnnouncement">
+      <soap12:operation soapAction="http://tempuri.org/GetAnnouncement" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteAnnouncement">
+      <soap12:operation soapAction="http://tempuri.org/DeleteAnnouncement" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetEpin">
+      <soap12:operation soapAction="http://tempuri.org/GetEpin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddEpin">
+      <soap12:operation soapAction="http://tempuri.org/AddEpin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetKit">
+      <soap12:operation soapAction="http://tempuri.org/GetKit" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMem">
+      <soap12:operation soapAction="http://tempuri.org/GetMem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SellEpin">
+      <soap12:operation soapAction="http://tempuri.org/SellEpin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="getdata">
+    <wsdl:port name="getdataSoap" binding="tns:getdataSoap">
+      <soap:address location="http://localhost/Awesome/BOA/getdata.asmx" />
+    </wsdl:port>
+    <wsdl:port name="getdataSoap12" binding="tns:getdataSoap12">
+      <soap12:address location="http://localhost/Awesome/BOA/getdata.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

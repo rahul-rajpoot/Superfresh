@@ -1,0 +1,321 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/DSP/FRANCHdynamic.master" AutoEventWireup="true"
+    CodeFile="FranchiseeInventory.aspx.cs" Inherits="HO_FranchiseeInventory" %>
+
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <script language="javascript" type="text/javascript">
+        function isNumberKey(evt) {
+            var charCode = (evt.which) ? evt.which : event.keyCode
+            if (charCode > 31 && (charCode < 48 || charCode > 57)) {
+                alert("Please Enter Only Numeric Value:");
+                return false;
+            }
+
+            return true;
+        }
+
+
+    </script>
+    <style type="text/css">
+        .completionList
+        {
+            border: solid 1px Gray;
+            margin: 0px;
+            padding: 3px;
+            height: 120px;
+            overflow: auto;
+            font-size: 10px;
+            background-color: #FFFFFF;
+            font-family: Calibri;
+        }
+        
+        .listItem
+        {
+            color: #191919;
+        }
+        
+        .itemHighlighted
+        {
+            background-color: #ADD6FF;
+        }
+         .ajax__calendar_container
+        {
+            z-index:1000;
+            }
+    </style>
+    <script type="text/javascript">
+        function SetContextKeymul() {
+            $find('<%=AutoCompleteExtender1.ClientID%>').set_contextKey($get("<%=ddcategory.ClientID %>").value);
+        }
+        
+    </script>
+    <script type="text/javascript" charset="utf-8">
+        jQuery.fn.dataTableExt.oSort['string-case-asc'] = function (x, y) {
+            return ((x < y) ? -1 : ((x > y) ? 1 : 0));
+        };
+
+        jQuery.fn.dataTableExt.oSort['string-case-desc'] = function (x, y) {
+            return ((x < y) ? 1 : ((x > y) ? -1 : 0));
+        };
+
+        $(document).ready(function () {
+            hscroll = "useMinHeight";
+            $('#tblDataTables').dataTable({
+                "bJQueryUI": true,
+                "bProcessing": true,
+                "sPaginationType": "full_numbers",
+                "aaSorting": [[0, 'asc']],
+                "aoColumnDefs": [
+						{ "sType": 'string-case', "aTargets": [7] }
+					],
+                "aoColumns": [
+
+
+                                { "bSortable": false },
+                                 { "bSortable": false },
+                                 { "bSortable": false },
+                                { "bSortable": false },
+                                 { "bSortable": false },
+                                { "bSortable": false },
+                                 { "bSortable": false },
+                                 ]
+                                
+            });
+        });
+
+    </script>
+    <div class="content_pane_top">
+        <div class="content_pane_top_right">
+            <div class="content_pane_mid">
+                <div class="content_pane_top_head">
+                </div>
+                <div class="content_pane_top_status">
+                    DSP Inventory</div>
+                <div class="content_pane_top_sep">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content_pane_cont" id="contentPane">
+        <div align="center" style="width: 100%">
+            <table border="0" cellpadding="0" cellspacing="0" width="100%">
+                <tr>
+                    <td align="center">
+                        <asp:UpdateProgress ID="UpdateProgress1" runat="server" AssociatedUpdatePanelID="UpdatePanel1">
+                            <ProgressTemplate>
+                                <img src="../image/progress new.gif" />
+                            </ProgressTemplate>
+                        </asp:UpdateProgress>
+                        <table border="0" cellpadding="0" cellspacing="0" width="100%" style="text-align: center;">
+                            <tr>
+                                <td align="right" style="padding-right: 30px;">
+                                    <br />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td align="center">
+                                    <table id="FIELDSET1" runat="server" class="infoTable" style="width: 70%; box-shadow: inset 0px 0px 8px #90B6D8;
+                                        border-radius: 10px;">
+                                        <tr>
+                                            <td colspan="1" style="border-bottom: #389Bc5 1px solid; width: 1000px;" class="tableHeading">
+                                                &nbsp; &nbsp; Filter Criteria :
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                                                    <ContentTemplate>
+                                                        <table width="100%">
+                                                            <tr>
+                                                                <td align="right" width="20%">
+                                                                    Inventory :
+                                                                </td>
+                                                                <td align="left" width="30%">
+                                                                    <asp:RadioButtonList ID="RadioButtonList1" runat="server" RepeatDirection="Horizontal"
+                                                                        OnSelectedIndexChanged="RadioButtonList1_SelectedIndexChanged" AutoPostBack="true">
+                                                                        <asp:ListItem Value="1" Selected="True"> Current Status</asp:ListItem>
+                                                                        <asp:ListItem Value="2">Statement</asp:ListItem>
+                                                                    </asp:RadioButtonList>
+                                                                </td>
+                                                                <td align="left" width="10%">
+                                                                    &nbsp;
+                                                                </td>
+                                                                <td align="left" width="40%">
+                                                                    <asp:DropDownList ID="ddqty" runat="server" Width="158px" AutoPostBack="true">
+                                                                        <asp:ListItem Selected="True">-- Inventory Level --</asp:ListItem>
+                                                                        <asp:ListItem Value="Reorder">Reorder</asp:ListItem>
+                                                                        <asp:ListItem Value="Min">Min. Qty</asp:ListItem>
+                                                                        <asp:ListItem Value="Max">Max. Qty</asp:ListItem>
+                                                                    </asp:DropDownList>
+                                                                </td>
+                                                            </tr>
+                                                            <tr id="trdate" runat="server" visible="false">
+                                                                <td align="right">
+                                                                    Date : From <span style="color: #FF3300">*</span>:
+                                                                </td>
+                                                                <td align="left">
+                                                                    <asp:TextBox ID="txtfromdate" runat="server" Width="150px"></asp:TextBox>&nbsp;<asp:ImageButton
+                                                                        ID="ImageButton3" runat="server" ImageUrl="~/Images/calendar.gif" OnClientClick="return false"
+                                                                        return="false" />
+                                                                    <cc1:CalendarExtender ID="CalendarExtender2" runat="server" Format="dd/MM/yyyy" PopupButtonID="ImageButton3"
+                                                                        TargetControlID="txtfromdate">
+                                                                    </cc1:CalendarExtender>
+                                                                </td>
+                                                                <td align="right">
+                                                                    To <span style="color: #FF3300">*</span>
+                                                                </td>
+                                                                <td align="left">
+                                                                    <asp:TextBox ID="txttodate" runat="server" Width="150px"></asp:TextBox>
+                                                                    <asp:ImageButton ID="imagebutton7" runat="server" ImageUrl="~/images/Calendar.gif"
+                                                                        OnClientClick="return false" return="false" />
+                                                                    <cc1:CalendarExtender ID="CalendarExtender1" runat="server" Format="dd/MM/yyyy" PopupButtonID="imagebutton7"
+                                                                        TargetControlID="txttodate">
+                                                                    </cc1:CalendarExtender>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="right">
+                                                                    DSP <span style="color: #FF3300">*</span>:
+                                                                </td>
+                                                                <td align="left">
+                                                                    <asp:DropDownList ID="ddlbranch" runat="server" Width="158px">
+                                                                    </asp:DropDownList>
+                                                                </td>
+                                                                <td align="right">
+                                                                    <span id="spanstaratcategory" runat="server" visible="false" style="color: #FF3300">
+                                                                    </span>
+                                                                </td>
+                                                                <td align="left">
+                                                                    <asp:DropDownList ID="ddcategory" runat="server" Width="158px" AutoPostBack="true">
+                                                                    </asp:DropDownList>
+                                                                </td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td align="right">
+                                                                    Product<span style="color: Red"></span>:
+                                                                </td>
+                                                                <td align="left">
+                                                                    <asp:TextBox ID="txtproductname1" runat="server" Font-Size="10px" Width="210px" onchange="SetContextKey()"
+                                                                        onkeyup="SetContextKeymul()" Style="text-transform: uppercase;" placeholder="Type Product Name"></asp:TextBox>
+                                                                    <cc1:AutoCompleteExtender ID="AutoCompleteExtender1" runat="server" TargetControlID="txtproductname1"
+                                                                        MinimumPrefixLength="1" EnableCaching="true" CompletionSetCount="10" CompletionInterval="1000"
+                                                                        UseContextKey="true" ServiceMethod="getproductList" CompletionListCssClass="completionList"
+                                                                        CompletionListHighlightedItemCssClass="itemHighlighted" CompletionListItemCssClass="listItem">
+                                                                    </cc1:AutoCompleteExtender>
+                                                                </td>
+                                                                <td align="right">
+                                                                    <span id="spanstaratproduct" runat="server" visible="false" style="color: #FF3300">
+                                                                    </span>
+                                                                </td>
+                                                                <td align="left">
+                                                                    &nbsp;
+                                                                </td>
+                                                            </tr>
+                                                        </table>
+                                                    </ContentTemplate>
+                                                </asp:UpdatePanel>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center" style="height: 10px">
+                                                <asp:ImageButton ID="btnSearch" runat="server" CssClass="button" ImageUrl="~/images/but_search.gif"
+                                                    OnClick="btnSearch_Click" OnClientClick="javascript:return validateForm();" Text="Search"
+                                                    ValidationGroup="g1" Style="height: 17px" />
+                                                &nbsp; &nbsp;&nbsp; &nbsp;
+                                                <asp:ImageButton ID="Button1" runat="server" CssClass="button" ImageUrl="~/images/but_reset.gif"
+                                                    OnClick="Button1_onclick" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td align="center" colspan="1">
+                                                &nbsp;<asp:Label ID="lblMsg" runat="server" ForeColor="#C00000" EnableViewState="false"></asp:Label>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    <table id="tblStateGrid" runat="server" width="100%">
+                                        <tr>
+                                            <td align="right" style="padding-right: 30px;">
+                                                <asp:ImageButton ID="imageexcel" Style="margin-left: 50px;" runat="server" ImageUrl="~/images/Excel-32-d.gif"
+                                                    ToolTip="Export To Excel" OnClick="imageexcel_Click" />
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                 <asp:Repeater ID="StateGrid" runat="server">
+                            <HeaderTemplate>
+                                <table id="tblDataTables" cellpadding="0" cellspacing="0" class="display format"
+                                    style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 30px">
+                                                S.No.
+                                            </th>
+                                        
+                                            <th style="width: 100px">
+                                                SKU No.
+                                            </th>
+                                            <th style="width: 100px">
+                                                Product Name
+                                            </th>
+                                            <th style="width: 100px">
+                                                Qty. Open
+                                            </th>
+                                            <th style="width: 100px">
+                                                Qty. In
+                                            </th>
+                                            <th style="width: 100px">
+                                                Qty. Out
+                                            </th>
+                                            <th style="width: 100px">
+                                                Qty. On Order
+                                            </th>
+                                        </tr>
+                                    </thead>
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <tr class="<%= DataUtility.RepeaterCurrentRowCssClass %> ">
+                                    <td style="width: 30px">
+                                        <%# Container.ItemIndex + 1 %>
+                                    </td>
+                               
+                                    <td align="left" style="width: 100px">
+                                        <asp:Label ID="Label3" runat="server" Text='<%# Eval("Pcode")%>'></asp:Label>
+                                    </td>
+                                    <td align="left" style="width: 100px">
+                                        <asp:Label ID="Lbladdress" runat="server" Text='<%# Eval("Pname")%>'></asp:Label>
+                                        <asp:Label ID="lblpid" runat="server" Visible="false" Text='<%# Eval("pid")%>'></asp:Label>
+                                    </td>
+                                    <td align="center" style="width: 100px">
+                                        <asp:Label ID="lblVCost" runat="server" Text='<%# Eval("Open") %>'></asp:Label>
+                                    </td>
+                                    <td align="center" style="width: 100px">
+                                        <asp:Label ID="Label1" runat="server" Text='<%# Eval("In") %>'></asp:Label>
+                                    </td>
+                                    <td align="center" style="width: 100px">
+                                        <asp:Label ID="Label2" runat="server" Text='<%# Eval("Out") %>'></asp:Label>
+                                    </td>
+                                    <td align="center" style="width: 100px">
+                                        <asp:Label ID="lblCommision" runat="server" Text='<%# Eval("onOrder") %>'></asp:Label>
+                                    </td>
+                                </tr>
+                            </ItemTemplate>
+                            <FooterTemplate>
+                                </tbody> </table>
+                            </FooterTemplate>
+                        </asp:Repeater>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                     
+                                </td>
+                            </tr>
+                        </table>
+                        <br />
+                        <br />
+                        <br />
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</asp:Content>

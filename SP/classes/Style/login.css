@@ -1,0 +1,184 @@
+@charset "utf-8";
+/* CSS Document */
+
+html, body, h1, h2, h3, h4 {
+	margin: 0;
+	padding: 0;
+}
+p {
+	margin-top:0px;
+	margin-bottom:0px;
+}
+img {
+	border: 0;
+}
+a {
+	color: #ffffff;
+	text-decoration: none;
+}
+a:hover {
+	color: #FFA405;
+	text-decoration: underline;
+}
+body {
+	background: #fff;
+	text-align: center;
+	font: 0px arial, sans-serif;
+	color: #312F1A;
+	padding-top:100px
+}
+
+/* layout center frame */
+
+#login_frame {
+	width: 472px;
+	height: 275px;
+	background:url(../images/login.jpg) center no-repeat;
+	margin:auto;
+	text-align:center
+}
+.main_login_top {
+	width:auto;
+	height:33px;
+	font-family:Verdana, Arial, Helvetica, sans-serif;
+	font-size:11px;
+	font-weight:bold;
+	text-align:left;
+	color:#013868;
+	padding:12px;
+	margin-bottom:12px
+}
+.main_login_top a {
+	
+	
+	color:#fff;
+	
+}
+
+.logo {
+	width:auto;
+	height:33px;
+	float:left;
+	position:relative;
+	margin-right:10px;
+}
+.name {
+	width:auto;
+	height:25px;
+	float:left;
+	position:relative;
+	padding-top:8px
+}
+.main_login_input {
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #fff;
+	text-decoration: none;
+	width:90%;
+	height:auto;
+}
+.log_bot {
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 10px;
+	color: #ffffff;
+	text-align:left;
+	text-decoration: none;
+	margin:auto;
+	margin-top:45px;
+	width:95%;
+	
+}
+.input {
+ 	font-family: Verdana, Arial, Helvetica, sans-serif;
+	font-size: 11px;
+	color: #333333;
+	width:70%;
+	height:auto;
+	border:1px #f1ceaf solid;
+}
+
+/* tabular like */
+
+/* div based form */
+
+.div_form
+{
+	margin: auto;
+	height:110px;
+}
+.div_form .row
+{
+	width: auto;
+	height: 22px;
+	margin: 2px;
+	clear: both;
+}
+.div_form .left30
+{
+	width: 29%;
+	padding: 0px;
+	padding-top:2px;
+	margin-right: 1%;
+	overflow: auto;
+	text-align:right;
+	float: left;
+	position: relative;
+}
+.div_form .right70
+{
+	width: 69%;
+	padding: 0px;
+	overflow: auto;
+	text-align:left;
+	float: right;
+	position: relative;
+}
+.right {
+	text-align:right
+}
+.home
+{
+	padding-top:10px;
+    padding-right:10px;
+    font:10px Verdana, Arial, Helvetica, sans-serif;
+    color:#f8ef6b;  
+}
+.home a
+{
+	text-decoration:none;
+  
+}
+.alert
+{
+width:800px;
+font:normal bold 12px Arial, Helvetica, sans-serif;
+color:#930;
+background:#fffe95 url(../Images/alert_blink_02.gif) repeat-x;
+height:33px;
+margin:auto;
+margin-bottom:24px;
+}
+.alert_l
+{
+width:auto;
+background:url(../Images/alert_blink_01.gif) top left no-repeat;
+height:33px;
+padding-left:23px
+}
+.alert_r
+{
+width:auto;
+background:url(../Images/alert_blink_03.gif) top right no-repeat;
+height:19px;
+padding-right:6px;
+padding-top:14px
+}
+ 
+ .select_big
+{
+	width: 71%;
+	margin-bottom: 0px;
+	font-weight: normal;
+	font: 1em Verdana, Arial, Helvetica, sans-serif;
+	padding: 1px 0px;
+}

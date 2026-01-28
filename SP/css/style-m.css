@@ -1,0 +1,809 @@
+@charset "utf-8";
+/* CSS Document */
+
+
+
+.main {
+	
+	height:auto;
+	margin:0px;
+	
+}
+.menu
+  {
+   font-family: Calibri;
+    font-size: 12px;
+     color:  #4D6300; 
+  }   
+.main .mbd .scr {
+	background-color: #7F5B2A;
+	height: 77px;
+	padding: 7px;
+}
+.main .mbd .scr table tr td #scroll {
+	margin: 0px;
+	width:505px;
+}
+.mycentertext {
+     text-align: center;
+     font-size: 12px;
+     font-family: Verdana;
+     }
+
+.main .mbd .footer {
+	height: 28px;
+	font-size:10px;
+	color:#FFF;
+	padding:7px 15px;
+}
+.main .mbd .lin {
+	background-color: #FDDC5C;
+	height: 2px;
+	margin-top: 5px;
+	position:fixed;
+	bottom:0px;
+}
+
+.main .mbd .footer .footerl {
+	width: 100%;
+	float:left;
+}
+.main .mbd .footer .footerc {
+	width: 480px;
+	float:left;
+}
+.main .mbd .footer .footercl {
+	width: 95%;
+	float:none;
+	text-align:center;
+}
+.main .mbd {
+	height: auto;
+	width: 100%;
+	margin:0px ;
+}
+.main .mbd .hm {
+	width: 100%;
+	height: auto;
+	background: url(../images/logo_dwn.jpg) repeat-y left;
+	padding-bottom:20px;
+}
+.main .mbd .hm .hlogo {
+	height:100%;
+	width: 180px;
+	background-image: url(../images/cosmic-logo.jpg);
+	
+	float:left;
+}
+.main .mbd .md {
+	background-image: url(../images/bgm.jpg);
+	background-repeat: repeat-y;
+	height: 100%;
+	width: 100%;
+	padding-top: 15px;
+	padding-bottom: 10px;
+}
+.main .mbd .md .mdc {
+	height: 150px;
+	width: ;
+	color:#FFF;
+	margin:0px 10px 0 80px;
+	padding-bottom: 10px;
+}
+.main .mbd .md .mdc .mdcff {
+	height: auto;
+	width: ;
+	float:left;
+	
+}
+.main .mbd .md .mdc .mdcff .tth {
+	font-size: 16px;
+	font-weight: bold;
+	padding: 7px 15px;
+	text-align: left;
+	background-image: url(../images/bground-tff.png);
+	background-repeat: no-repeat;
+	height:32px;
+}
+.main .mbd .md .mdc .mdcff .mdcffm {
+	background-color: #8F692D;
+	height: atuo;
+	text-align: left;
+	font-size: 12px;
+	line-height:1.5em;
+	text-align:justify;
+	padding: 5px 15px;
+}
+.main .mbd .md .mdc .mdcff .mdcffb {
+	background-image: url(../images/bground-tfbf.png);
+	background-repeat: no-repeat;
+}
+.main .mbd .md .mdc .mdcl {
+	height: auto;
+	width: 463px;
+	float:left;
+	
+}
+.main .mbd .md .mdc .mdcl .tth {
+	font-size: 16px;
+	font-weight: bold;
+	color:#FFF;
+	padding: 7px 15px;
+	text-align: left;
+	background-image: url(../images/bground-t.png);
+	background-repeat: no-repeat;
+	height:32px;
+}
+.main .mbd .md .mdc .mdcl .mdclm {
+	background-color: #8F692D;
+	height: atuo;
+	text-align: left;
+	font-size: 12px;
+	line-height:1.5em;
+	text-align:left;
+	padding: 5px 15px;
+}
+.main .mbd .md .mdc .mdcl .mdclb {
+	background-image: url(../images/bground-tb.png);
+	background-repeat: no-repeat;
+}
+.main .mbd .md .mdc .mdcf {
+	height: auto;
+	width: 656px;
+	float:left;
+}
+.main .mbd .md .mdc .mdcf .tth {
+	font-size: 16px;
+	font-weight: bold;
+	padding: 7px 15px;
+	text-align: left;
+	background-image: url(../images/bground-tf.png);
+	background-repeat: no-repeat;
+	height:32px;
+}
+.main .mbd .md .mdc .mdcf .mdcfm {
+	background-color: #8F692D;
+	height: auto;
+	text-align: left;
+	font-size: 12px;
+	line-height:1.5em;
+	text-align:justify;
+	padding: 5px 15px;
+}
+p {
+	font-size:12px;
+	line-height:14pt;
+	text-align:justify;
+}
+ .main .mbd .md .mdc ul {
+	margin-top:-5px;
+	padding-left:25px;
+}
+.main .mbd .md .mdc li {
+	font-size:12px;
+	line-height:16pt;
+	text-align:justify;
+	}
+.main .mbd .md .mdc .mdcf .mdcfb {
+	background-image: url(../images/bground-tfb.png);
+	background-repeat: no-repeat;
+}
+
+.main .mbd .md .mdc .mdcc {
+	height: auto;
+	width: 263px;
+	float:left;
+	margin-left:12px;
+}
+.main .mbd .md .mdc .mdcc .tth {
+	font-size: 16px;
+	font-weight: bold;
+	padding: 7px 15px;
+	text-align: left;
+	background-image: url(../images/bground-tc.png);
+	background-repeat: no-repeat;
+	height:32px;
+}
+.main .mbd .md .mdc .mdcc .mdccm {
+	background-color: #8F692D;
+	height: atuo;
+	text-align: left;
+	font-size: 12px;
+	line-height:1.5em;
+	text-align:justify;
+	padding: 5px 15px;
+}
+.main .mbd .md .mdc .mdcc .mdccb {
+	background-image: url(../images/bground-tcb.png);
+	background-repeat: no-repeat;
+}
+
+.main .mbd .md .mdc .mdnews {
+	height: auto;
+	width: 179px;
+	float:left;
+	margin-left:14px;
+}
+.main .mbd .md .mdc .mdnews .tth {
+	font-size: 16px;
+	font-weight: bold;
+	padding: 7px 15px;
+	text-align: left;
+	background-image: url(../images/bground-news-t.png);
+	background-repeat: no-repeat;
+	height:32px;
+}
+.main .mbd .md .mdc .mdnews .mdcnew {
+	background-color: #8F692D;
+	height: atuo;
+	text-align: left;
+	font-size: 12px;
+	line-height:1.5em;
+	text-align:justify;
+	padding: 5px 15px;
+	height:162px;
+}
+.main .mbd .md .mdc .mdnews .mdcnews {
+	background-image: url(../images/bground-news-b.png);
+	background-repeat: no-repeat;
+}
+
+
+.main .mbd .hm .hrt {
+	height: 47px;
+	width: 87.5%;
+	background-image: url(../images/hbg.jpg);
+	float:left;
+	position:absolute;
+	left:180px;
+}
+.main .mbd .hm .hrt .shadow{
+	height: 13px;
+	background-image: url(../images/shadow.png);
+}
+.main .mbd .hm .hrb {
+	height: 333px;
+	
+	float:left;
+	
+
+}
+#marqueecontainer{
+	position: relative;
+	width: 150px;
+	height: 130px;
+	overflow: hidden;
+	margin: 0px auto;
+}
+.main .mbd .btmenu {
+	height:30px;
+	padding-left:35px;
+	background-color: #FDDC5C;
+	position:fixed;
+	bottom:2px;
+
+}
+
+
+.sb{
+	width: 87px;
+	border: none;
+	height: 25px;
+	background-color: #FDDC5B;
+}
+.tb11 {
+
+
+
+	width: 200px;
+	height: 20px;
+	color:#3e3e3e;
+	font-size:12px;
+	font-family:Verdana, Arial, Helvetica;
+
+}
+.tb14 {
+
+
+
+	width: 240px;
+	color:#3e3e3e;
+	font-size:12px;
+	font-family:Verdana, Arial, Helvetica;
+}
+.tb13 {
+
+
+
+	width: 203px;
+	height: 20px;
+	color:#3e3e3e;
+	font-size:12px;
+	font-family:Verdana, Arial, Helvetica;}
+	
+/*Green #73AE38
+Orange #FE6921
+*/
+                       
+body
+{
+background:url(../../Images/iBG.gif);
+background-repeat:repeat-x;
+	margin-left:0px;
+    margin-top:0px;
+    margin-right:0px;
+	margin-bottom:0px;	   
+/*	background-color : #ADD8E6;*/
+}
+.logoBG
+{
+    background-image:url(../../image/software-1.jpg);
+    height:177px;
+    vertical-align:top;
+    padding-left:25px;
+    
+    }
+  hr
+  { color:Maroon;
+    
+    }     
+#header
+{
+	width:752px;
+	float:left;
+	height:auto;
+}
+
+#header_top
+{
+	width:752px;
+	float:left;
+	height:auto;
+}
+
+
+.TableRow
+	{
+	font-family: Calibri;
+	font-size:10pt;
+	font-weight:bold; 	
+	text-align:Left;
+	padding-left:15px;
+	color:#45484A;
+	height:20px;
+	background-image:url(../../Image/h31.png);
+	background-repeat:repeat-x;
+	background-color:#8BC53E;
+	/*background-repeat: repeat-x;*/
+/*	word-spacing: 2px;
+//	line-height:12px;*/
+
+}
+
+.table
+{
+	border-right: #96C56F 1px dashed;
+	border-top: #96C56F 1px dashed;
+	border-left: #96C56F 1px dashed;
+	border-bottom: #96C56F 1px dashed;
+}
+.tablecell
+{
+    border-right: #96C56F 1px solid;
+	border-top: #96C56F 1px solid;
+	border-left: #96C56F 1px solid;
+	border-bottom: #96C56F 1px solid;
+	border-color : #96C56F; 
+}
+.button
+{
+	
+	background-repeat:repeat-x;
+	background-image:url(../../Image/nav_bg.png);
+	background-color:#D2AC57;
+	font-weight: bold;
+	font-size:9pt;
+    text-transform:capitalize; 
+    color:#ffffff; 
+    font-family: Calibri;   
+    
+}
+.Formhead
+{
+	background:url(mbg.gif);
+    padding-left: 5px;
+    font-weight: bold;
+    color:Purple;
+	text-align: left;
+	font-family: Calibri;
+	font-size: 10px;
+	height:12px;
+}
+.underMunu
+{
+	background:url(mbg.gif);
+    padding-left: 5px;
+    color:#000000;
+	text-align: left;
+	font-family: Calibri;
+	font-size:small;
+	height:15px;
+}
+.MainTable
+{
+  	 background-color:#FFFFFF;
+  	 width:100%; 
+	 color:#000000;
+	 font-size:6px;
+	 font-family: Calibri;
+	 text-align:center;
+}
+.infoTable
+{
+    background-color:#ffffff;
+	font-size: 8pt;
+	
+	color:#000000;
+	font-family: Calibri;
+	border:solid 1px gray;
+	
+}
+.footerLink
+{
+	 color:#000000;
+}
+	
+.footerLink a:visited
+{
+	 color:#0E0E0E;
+	
+	}
+	
+.footerLink a:hover
+{
+	 color:#734602;
+	
+}
+	
+
+.fieldSett
+{ 
+    font-family:Calibri;
+    font-size:small;
+    width:500px;
+}
+
+.normalRow
+{
+background-color:#F9AF6D;/* You can update the background Color to normal Gridview Back Color */
+cursor:pointer;/* You can change cursor pointer to default, Pointer etc */
+}
+
+.highlightRow
+{
+background-color: white;/* You can change the background Color of the row to whatever color you want. You can also give Hexadecimal color code also */
+cursor:pointer;/* You can change cursor pointer to default, Pointer etc */
+}
+
+
+
+	.right
+{
+   
+	color:#fff; 
+	text-align:center;
+	width: 100%;
+	height:30px;
+	font: 14px "Futura Medium", "Myriad Pro", "Gill Sans", Helvetica, Verdana, Arial, sans-serif;
+    
+}
+
+ .rightH
+{
+	background-image:url(../../Image/nav_bg.png);
+	background-repeat:repeat-x;	
+	color:#fff; 
+	
+	
+	height:30px;
+	font: 12pt "cambria";
+	
+}
+
+.rightMain
+{
+	
+	background: url(../../image/nav_bg.png) repeat-x top left;
+	height: 30px;
+	line-height: 35px;
+	display: block;
+	float: left;
+	color:#fff;
+	font-size:12pt;
+	
+	vertical-align:middle;
+}
+
+.rightMainH
+{
+		
+	text-align:left;
+	color:green;  
+	height: 30px;
+	font-size:12px;
+	
+}/**/
+.grdHeader
+	{
+
+	font-family: Calibri;
+	font-size:9pt;
+	font-weight:bold;
+	text-align: Center;
+	color:White; 
+	height:20px;
+	background-image:url(../../Image/h31.png);
+	background-repeat: repeat-x;
+	word-spacing:2px;
+	background-color:#2C420F;	
+	}
+.grdHeader a
+	{
+	color:White;
+	text-align: Center;	
+	text-decoration: none;
+	
+	}		
+.grdFooter
+	{
+	
+	font-family: Calibri;
+	font-size: x-small;
+	color:#6C609E;
+	background-image:url(but_bar.gif);
+	background-repeat: repeat-x;
+
+	}
+.grdPaging
+	{
+
+	font-family: Calibri;
+	font-size: x-small;
+	color:Red;
+	height: 15px;
+	vertical-align: middle;
+	background-image:url(but_bar.gif);
+	background-repeat: repeat-x;
+
+	}	
+.grdOdd
+	{
+	font-family: Calibri;
+	color:Black;
+	font-size:9pt;
+	background-color:white;
+	height:20px;
+    /*background-image:url(grdHeaderNew.gif);
+    background-repeat: repeat-x;*/
+   	
+	}
+
+.grdEven
+	{
+	font-family: Calibri;	
+	color:Black;
+	font-size:9pt;
+	/*background-image:url(SubgrdHeaderNew.gif);
+	background-repeat: repeat-x;*/
+	background-color:#E0F4C5;
+	height:20px;
+	}
+	.repHeader
+	{
+	font-family: Calibri;
+	font-size:x-small;
+	font-weight:bold;
+	text-align: Center;
+	color:White; 
+	height:20px;
+	background-image:url(../../Image/h31.png);
+	background-repeat: repeat-x;
+	word-spacing:2px;
+	background-color:#2C420F;
+		}
+.repOdd
+	{
+	font-family: Calibri;
+	color:Black;
+	font-size:9pt;
+	background-color:white;
+	height:20px;
+    /*background-image:url(grdHeaderNew.gif);
+    background-repeat: repeat-x;*/
+   	
+	}
+	.repEven
+	{
+	font-family: Calibri;	
+	color:Black;
+	font-size:9pt;
+	/*background-image:url(SubgrdHeaderNew.gif);
+	background-repeat: repeat-x;*/
+	background-color:#E0F4C5;
+	height:20px;
+	}	
+	.grdheader1
+	{
+	font-family: Calibri;
+	font-size:x-small;
+	font-weight:bold;
+	text-align: Center;
+	color:#C5013A; 
+	height:20px;	
+	word-spacing:2px;
+	}
+	
+	.grdBody
+	{
+	     width: 1010px; 
+         height: 400px;   
+	}
+	
+	.grdfooter1
+	{
+	    height:30px; 
+	    font-family:Verdana;
+	    font-size:10px;	    
+	    color:#273E7A;
+	    text-decoration:Bold;
+	      
+	}
+	
+	.grdfooter2
+	{
+	
+	    height:30px;
+	    color:#104E8B;
+	    text-transform:uppercase;
+	    font-weight:bold;
+	    background-color:#862B2E;    
+	    background-image:url(../../Images/menu_bg.gif);
+	    
+	}
+	
+	.grdPanel
+	
+	{
+		background:url(mbg.gif)top left repeat-x; 
+		background-color:#970404;
+	    /*#4174BC*/
+	}
+	
+	.lblClass
+	{
+	    font-family:Calibri;
+	    font-size:9pt;
+	    font-weight:bold ;
+	    text-align:center ;
+	    padding-left:5px;
+	    color:#CA4D12;
+	    color:Red;
+	      
+	    
+	}
+	
+	.lblClass1
+	{
+	
+	    font-family:Calibri;
+	    font-size:9pt;
+	    font-weight:bold ;
+	    text-align:right;
+	    color:#5B5252;
+	
+	}
+	
+	.colon
+	{
+	    color:#9F0808;
+	}
+	
+	.txtHeader
+	{
+	color:Maroon;
+	font-size:25px;
+	text-align:left;
+	}
+	
+	.tdHeader
+	{
+	   
+	    width:30%;	  
+	    color:#9F0808;
+	    font-size:15px;  
+	    background-repeat: repeat-x;
+	     
+	}
+	
+	
+	.tdHeader70
+	{
+	   
+		background:url(index_bkgrnd.png);
+	    width:30%;	   
+	    color:#9F0808;
+	    font-size:15px;   
+
+	     
+	}
+	.clsLegend
+	{
+	 color:#5B5252;
+	 font-size:8pt;
+	 font-weight:bold;
+	}
+	
+	.fldSet
+	{
+	    color:Green;
+	    font-size:9pt;
+	    font-weight:bold;
+	    
+	    
+	}
+	
+	.IfOnmouseOver
+	{
+	        height:30px;
+			background-image:url(but_bar.gif);
+			background-repeat: repeat-x;
+	       color:Green;
+	       font-size:12px;
+	
+	}
+	
+	.Ifonmouseout
+	{
+	    height:30px;
+	    /*background-image:url(grdHeaderNew.gif);
+		background-repeat: repeat-x;*/
+	   background-color:#BCDFF6;
+		color:Maroon;
+		font-size:12px;
+	    	    
+	}
+	
+	
+	.elseIfOnMouseOver
+	{
+	   height:30px;
+	   background-image:url(but_bar.gif);
+	   background-repeat: repeat-x;
+	   /* color:White;*/
+	    font-size:12px;
+	    color:Black;
+    	    
+	}
+	
+	.elseIfOnMouseOut
+	{
+	    height:30px;
+	    color:White;
+		font-size:12px;
+	 /*   background-image:url(SubgrdHeaderNew.gif);
+		background-repeat: repeat-x;*/
+	    background-color:#86938C;
+	}
+	.wizTable
+	{
+	    border:solid 1px red;
+	    
+	    }
+	    
+	    
+	    .padding1
+	    {
+			padding-left:8px;
+			}
+	    
+	   

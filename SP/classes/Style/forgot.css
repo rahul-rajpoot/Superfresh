@@ -1,0 +1,218 @@
+/* HTML Tags */
+
+html, body, h1, h2, h3, h4, .left_icon ul, .right_icon ul, .active
+{
+	margin: 0px;
+	padding: 0px
+}
+p
+{
+	margin: 0px auto 0px auto
+}
+img
+{
+	border-style: none;
+	border-color: inherit;
+	border-width: 0px;
+	}
+a
+{
+	color: #000;
+	text-decoration: none
+}
+a:hover
+{
+	color: #FFA405;
+	text-decoration: underline
+}
+body
+{
+	background: #fff;
+	text-align: center;
+	font: normal 10px verdana, Arial, Helvetica, sans-serif;
+	color: #000
+}
+
+/* float */
+.float
+{
+	float: left
+}
+.float_r
+{
+	float: right
+}
+
+/* Blank Space */
+.space_11
+{
+	width: 11px
+}
+.space_12
+{
+	height: 12px
+}
+.space_14
+{
+	width: 14%
+}
+.space_19
+{
+	width: 19%
+}
+.space_23
+{
+	width: 23%
+}
+.one_fourth
+{
+	width: 25%
+}
+.one_third
+{
+	width: 33%
+}
+.space_30 
+{
+	width:30%	
+}
+.auto
+{
+	width: auto
+}
+
+/* align */
+.top
+{
+	vertical-align: top
+}
+.middle
+{
+	vertical-align: middle
+}
+.right
+{
+	text-align: right !important
+}
+.left
+{
+	text-align: left
+}
+.center
+{
+	text-align: center
+}
+
+/*For Modal Window*/
+
+#interVeil
+{
+	position: absolute;
+	background: #000;
+	width: 10px;
+	left: 0;
+	top: 0;
+	z-index: 5;
+	visibility: hidden;
+	filter: progid:DXImageTransform.Microsoft.alpha(opacity=80);
+	opacity: 0.8
+}
+.dhtmlwindow
+{
+	position: absolute;
+	padding-right: 2px;
+	visibility: hidden;
+	background-color: #fff
+}
+.drag-handle
+{
+	padding: 1px;
+	text-indent: 3px;
+	font: bold 12px Arial;
+	background: url(../images/bottom.gif) repeat-x;
+	color: #fff;
+	text-align: left;
+	border: solid 2px #fff;
+	border-bottom-width: 0px;
+	cursor: move;
+	overflow: auto;
+	width: auto;
+	filter: progid:DXImageTransform.Microsoft.alpha(opacity=100);
+	-moz-opacity: 1;
+	opacity: 1
+}
+.drag-handle .drag-controls
+{
+	position: absolute;
+	right: 1px;
+	top: 2px;
+	cursor: pointer
+}
+* html .drag-handle
+{
+	width: 100%
+}
+.drag-contentarea
+{
+	background-color: #fff;
+	color: #000;
+	height: 150px;
+	padding: 2px;
+	overflow: auto
+}
+.drag-statusarea
+{
+	background-color: #F8F8F8;
+	height: 13px
+}
+.drag-resizearea
+{
+	float: right;
+	width: 13px;
+	height: 13px;
+	cursor: nw-resize;
+	font-size: 0
+}
+
+/* for export or for right side page links style */
+.exp_main
+{
+	height: 17px;
+	width: 100%;
+	float: right;
+	margin-bottom: 2px
+}
+.exp_main .exp_bg
+{
+	background: url(../images/export_back.gif) repeat-x;
+	width: auto;
+	height: 17px;
+	float: right;
+	padding: 0px;
+	color: #900;
+	text-decoration: none
+}
+.exp_main .exp_bg select
+{
+	width: 100px;
+	height: 17px;
+	float: left;
+	font: 1em Verdana, Arial, Helvetica, sans-serif;
+}
+.exp_main .exp_style
+{
+	background: url(../images/export_sep.gif) no-repeat;
+	width: 17px;
+	height: 17px;
+	float: right
+}
+
+/* button*/
+
+.html_but
+{
+	border:0px;
+	background:#fff url(../images/but_submit.gif);
+	width:62px;
+	height:17px;
+}

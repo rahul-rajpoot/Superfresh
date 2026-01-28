@@ -1,0 +1,401 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/CNF/CNFdynamic.master" AutoEventWireup="true" CodeFile="HSNsummary.aspx.cs" Inherits="CNF_HSNsummary" %>
+<%@ Register Assembly="AjaxControlToolkit" Namespace="AjaxControlToolkit" TagPrefix="cc1" %>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="Server">
+    <style type="text/css">
+        a[bubbletooltip]:link, a[bubbletooltip]:visited
+        {
+            text-decoration: none;
+            position: relative;
+            color: red;
+        }
+        
+        a[bubbletooltip]:before
+        {
+        }
+        
+        a[bubbletooltip]:after
+        {
+            position: absolute;
+            content: attr(bubbletooltip);
+            color: #FFF;
+            text-align: left; /*top: -35px;
+             
+            left: -26px;*/
+            white-space: pre;
+            background: #5B5BA3;
+            padding: 5px 10px;
+            -moz-border-radius: 6px;
+            -webkit-border-radius: 6px;
+            -khtml-border-radius: 6px;
+            border-radius: 6px;
+            visibility: hidden;
+            min-width: 200px;
+        }
+        
+        a[bubbletooltip]:hover:before, a[bubbletooltip]:hover:after
+        {
+            visibility: visible;
+            -moz-transition: visibility 0s linear .3s;
+        }
+    </style>
+    <script type="text/javascript" charset="utf-8">
+        jQuery.fn.dataTableExt.oSort['string-case-asc'] = function (x, y) {
+            return ((x < y) ? -1 : ((x > y) ? 1 : 0));
+        };
+
+        jQuery.fn.dataTableExt.oSort['string-case-desc'] = function (x, y) {
+            return ((x < y) ? 1 : ((x > y) ? -1 : 0));
+        };
+
+        $(document).ready(function () {
+            hscroll = "useMinHeight";
+            $('#tblDataTables').dataTable({
+                "bJQueryUI": true,
+                "bProcessing": true,
+                "sPaginationType": "full_numbers",
+                "aaSorting": [[0, 'asc']],
+                "aoColumnDefs": [
+						{ "sType": 'string-case', "aTargets": [7] }
+                ],
+                "aoColumns": [
+                                null,
+                                null,
+                                null,
+                                 null,
+                                null,
+                                null,
+                                
+
+                                { "bSortable": false }
+                ]
+            });
+        });
+
+
+
+    </script>
+    <style>
+        .tableHeading_pdp
+        {
+            background-image: url("../../images/bullet.gif");
+            background-repeat: no-repeat;
+            background-position: left;
+            font-family: Verdana;
+            font-size: small;
+            text-align: left;
+            padding-left: 30px;
+            height: 20px;
+            border-bottom: 1px solid #0099CC;
+            vertical-align: middle;
+            color: Black;
+            word-spacing: 2px;
+        }
+        .table_pdp
+        {
+            box-shadow: inset 0px 0px 8px #90B6D8;
+            border: 1px solid #0099CC;
+            font-family: Verdana;
+            font-size: 10px;
+            color: Black;
+        }
+        .style1
+        {
+            color: #FF3300;
+        }
+        
+        .ajax__calendar_container
+        {
+          z-index:1000;  }
+    </style>
+    <div class="content_pane_top">
+        <div class="content_pane_top_right">
+            <div class="content_pane_mid">
+                <div class="content_pane_top_head">
+                </div>
+                <div class="content_pane_top_status">
+                    Customer Source Wise Sell Report :
+                </div>
+                <div class="content_pane_top_sep">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="content_pane_cont" id="contentPane">
+        <div align="center" style="width: 100%" class="">
+            <br />
+       
+            <table class="" style="width: 100%;" align="center">
+                <tr>
+                    <td align="center" style="width: 100%;" >
+                        <table id="FIELDSET1" runat="server" class="table_pdp" style="width: 98%;">
+                            <tr>
+                                <td align="center" class="table_pdp" height="30px" style="width: 10%; font-weight: bold;">
+                                    Filter:
+                                </td>
+                              
+                                <td align="left" style="width: 20%;">
+                                    <span >HSN Code: </span><asp:textbox ID="ddlsource" runat="server" Height="20px"
+                                        Width="170px" Font-Size="12px">
+                                    </asp:textbox>
+                                   
+                                </td>
+                                  <td align="right" style="width: 5%;">
+                                    From:&nbsp;
+                                </td>
+                                 <td align="left" style="width: 20%;">
+                                  
+                                    <asp:TextBox ID="txtfromdate" runat="server" Width="150px"></asp:TextBox>&nbsp;<asp:ImageButton
+                                        ID="ImageButton4" runat="server" ImageUrl="~/Images/calendar.gif" OnClientClick="return false"
+                                        return="false" />
+                                    <cc1:CalendarExtender ID="CalendarExtender3" runat="server" Format="dd/MM/yyyy" PopupButtonID="ImageButton3"
+                                        TargetControlID="txtfromdate">
+                                    </cc1:CalendarExtender>
+                                </td>
+                                <td align="right" style="width: 5%;">
+                                    To:&nbsp;
+                                </td>
+                                <td align="left" style="width: 20%;">
+                                    <asp:TextBox ID="txttodate" runat="server" Width="150px"></asp:TextBox>
+                                    <asp:ImageButton ID="imagebutton5" runat="server" ImageUrl="~/images/Calendar.gif"
+                                        OnClientClick="return false" return="false" />
+                                    <cc1:CalendarExtender ID="CalendarExtender4" runat="server" Format="dd/MM/yyyy" PopupButtonID="imagebutton7"
+                                        TargetControlID="txttodate">
+                                    </cc1:CalendarExtender>
+                                </td>
+                                <td align="center" style="width: 20%;">
+                                    <asp:ImageButton ID="ImageButton6" runat="server" ImageUrl="~/images/but_submit.gif"
+                                        OnClick="btnSearch_Click" />&nbsp;
+                                    <asp:ImageButton ID="ImageButton8" runat="server" ImageUrl="~/images/but_reset.gif"
+                                        OnClick="ImageButton2_Click" />
+                                </td>
+                                <td>
+                                    <asp:ImageButton ID="ImageButton9" Style="margin-left: 50px;" runat="server" ImageUrl="~/images/Excel-32-d.gif"
+                                        ToolTip="Export To Excel" OnClick="imageexcel_Click" />
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td align="center" style="height:20px;">
+                        <asp:Label ID="lblMsg" runat="server" ForeColor="Red" CssClass="errorMsg" EnableViewState="False"></asp:Label>
+                        
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" style="width: 100%;" valign="middle">
+                        <asp:UpdateProgress ID="UpdateProgress2" runat="server" AssociatedUpdatePanelID="UpdatePanel1">
+                            <ProgressTemplate>
+                                <img src="../image/progress new.gif" />
+                            </ProgressTemplate>
+                        </asp:UpdateProgress>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center">
+                        <asp:UpdatePanel ID="UpdatePanel1" runat="server">
+                            <ContentTemplate>
+                                <tr>
+                                    <td align="center" style="height: 15px;">
+                                        &nbsp;&nbsp;
+                                        <asp:Repeater ID="Repeater1" runat="server" OnItemDataBound="Repeater1_ItemDataBound">
+                                            <HeaderTemplate>
+                                                <table id="tblDataTables" cellpadding="0" cellspacing="0" class="display format"
+                                                    style="width: 100%;">
+                                                    <thead>
+                                                       <tr>
+                                                                    <th>
+                                                                        #
+                                                                    </th>
+                                                                    <th>
+                                                                        HSNCode
+                                                                    </th>
+                                                                    <th>
+                                                                       Quantity
+                                                                    </th>
+                                                                    <th>
+                                                                        Amount
+                                                                    </th>
+                                                                    <th>
+                                                                       IGST
+                                                                    </th>
+                                                                    <th>
+                                                                        SGST
+                                                                    </th>
+                                                                   <th>
+                                                                        CGST
+                                                                    </th>
+                                                                    <th>
+                                                                        Total Tax Amount
+                                                                    </th>
+                                                                     <th>
+                                                                       TaxRate
+                                                                    </th>
+                                                           <th>
+                                                                       TotalAmount
+                                                                    </th>
+                                                                </tr>
+                                                    </thead>
+                                            </HeaderTemplate>
+                                            <ItemTemplate>
+                                                <tr>
+                                                    <td>
+                                                        <%# Container.ItemIndex + 1 %>
+                                                    </td>
+                                                    <td>
+                                                        <%# Eval("sslno")%>
+                                                    </td>
+                                                    <td>
+                                                      <%# Eval("Quantity")%>
+                                                    </td>
+                                                    <td>
+                                                       <%# Eval("amount","{0:f}") %>
+                                                    </td>
+                                                    <td>
+                                                        <%# Eval("IGST","{0:f}") %>
+                                                    </td>
+                                                    <td>
+                                                        <%# Eval("SGST","{0:f}") %>
+                                                    </td>
+                                                    <td>
+                                                        <%# Eval("CGST","{0:f}") %>
+                                                    </td>
+                                                  <td>
+                                                        <%# Eval("Totaltaxamount","{0:f}") %>
+                                                    </td>
+                                                     <td>
+                                                        <%# Eval("rate","{0:f}") %>
+                                                    </td>
+                                                     <td>
+                                                        <%# Eval("Totalamount","{0:f}") %>
+                                                    </td>
+                                                   
+                                                </tr>
+                                            </ItemTemplate>
+                                            <FooterTemplate>
+                                                </tbody> </table>
+                                            </FooterTemplate>
+                                        </asp:Repeater>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="center" style="width: 100%; padding-top: 15px; padding-bottom: 5px; height: 109px;"
+                                        valign="top">
+                                    </td>
+                                </tr>
+                                <tr style="display: none">
+                                    <td align="center" style="width: 100%; text-align: center;" valign="middle">
+                                        <asp:GridView ID="GridView2" runat="server" AutoGenerateColumns="False" EnableModelValidation="True"
+                                            Font-Names="Verdana" Font-Size="Small" FooterStyle-BorderColor="black" FooterStyle-BorderStyle="Solid"
+                                            FooterStyle-BorderWidth="2px" FooterStyle-CssClass="" GridLines="Vertical" ShowFooter="True"
+                                            Width="85%" OnRowDataBound="GridView2_RowDataBound">
+                                            <PagerSettings Position="TopAndBottom" />
+                                            <RowStyle CssClass="repOdd" Font-Names="Verdana" Font-Size="9px" />
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="Sl.No.">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lbsr" runat="server" Text='<%#Container.DataItemIndex+1%>' />
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Source">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblategoryName" runat="server" Text='<%# Bind("sslno") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="DID/CID Details">
+                                                    <ItemTemplate>
+                                                        (<asp:Label ID="lblcidDidffff" runat="server"></asp:Label>),
+                                                        <asp:Label ID="lblsname" runat="server" Text='<%# Bind("Sname") %>'></asp:Label>,
+                                                        Mobile: &nbsp;<asp:Label ID="lblcmobil" runat="server" Text='<%# Bind("custMobile") %>'></asp:Label>
+                                                        Email:&nbsp;<asp:Label ID="lblSmail" runat="server" Text='<%# Bind("Smail") %>'></asp:Label>
+                                                        <asp:Label ID="lblsaaddress" runat="server" Text='<%# Bind("Saddress") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Invoice No.">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblInvoice" runat="server" Text='<%# Bind("Invoice") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Invoice Date">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblInvoiceDate" runat="server" Text='<%# Bind("InvoiceDate","{0:dd/MM/yyyy}") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Discount">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblDiscount" runat="server" Text='<%# Bind("TotalDiscount","{0:f}") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Tax">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lbltax" runat="server" Text='<%# Bind("taxvalue") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Bill Amount">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblQty" runat="server" Text='<%# Bind("offerprice","{0:f}") %>'></asp:Label>
+                                                        <asp:Label ID="Label1" runat="server" Visible="false" Text='<%# Bind("subid") %>'></asp:Label>
+                                                        <asp:Label ID="Label2" runat="server" Visible="false" Text='<%# Bind("regno") %>'></asp:Label>
+                                                        <asp:Label ID="Label3" runat="server" Visible="false" Text='<%# Bind("custid") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="Points">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="lblpoints" runat="server" Text='<%# Bind("points","{0:f}") %>'></asp:Label>
+                                                    </ItemTemplate>
+                                                    <FooterStyle HorizontalAlign="Right" VerticalAlign="Middle" CssClass=""></FooterStyle>
+                                                    <HeaderStyle HorizontalAlign="Right"></HeaderStyle>
+                                                    <ItemStyle HorizontalAlign="Right"></ItemStyle>
+                                                </asp:TemplateField>
+                                            </Columns>
+                                            <FooterStyle CssClass="repFooter" />
+                                            <HeaderStyle CssClass="repHeader" Wrap="False" />
+                                            <PagerSettings Position="TopAndBottom" />
+                                            <PagerStyle CssClass='listViewPaginationTdS1' ForeColor="DarkViolet" HorizontalAlign="Center" />
+                                            <RowStyle CssClass="repOdd" />
+                                            <AlternatingRowStyle CssClass="repEven" />
+                                        </asp:GridView>
+                                    </td>
+                                </tr>
+                            </ContentTemplate>
+                        </asp:UpdatePanel>
+                    </td>
+                </tr>
+                <tr>
+                    <td align="left" style="display: none;">
+                        <input id="Button2" class="submit-btn" type="button" value="Back" onclick="javascript: return history.back(-1);" />
+                    </td>
+                </tr>
+                <tr>
+                    <td style="width: 920px;">
+                        <asp:HiddenField ID="HiddenField1" runat="server" />
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</asp:Content>
+

@@ -1,0 +1,601 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Locmaster.master.cs" Inherits="LOC_Locmaster" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd" />
+<%@ Register Src="~/UserControls/JqueryReferences.ascx" TagName="JqueryReferences"
+    TagPrefix="uc1" %>
+<html xmlns="https://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+     
+   
+    <link rel="stylesheet" href="css/stylesheet.css" type="text/css" />
+    <link rel="stylesheet" href="css/dynamic.css" type="text/css" />
+  
+    <link rel="stylesheet" type="text/css" href="popupmenu.css" />
+    <link href="Greybox/gb_scripts.js" rel="stylesheet" type="text/css" />
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>
+    <script type="text/javascript" src="popupmenu.js"></script>
+    <uc1:JqueryReferences ID="JqueryReferences1" runat="server" />
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body>
+    <div align="center">
+        <form id="f1" runat="server">
+        <asp:PlaceHolder ID="plStyle" runat="server">
+            <style type="text/css">
+                .ModalPopupBG
+                {
+                    background-color: #666699;
+                    filter: alpha(opacity=50);
+                    opacity: 0.7;
+                }
+                
+                .HellowWorldPopup
+                {
+                    min-width: 200px;
+                    min-height: 150px;
+                    background: white;
+                }
+                
+                
+                
+                
+                .header
+                {
+                    background-color: #0D67B5;
+                    color: White;
+                    font-family: Verdana;
+                    font-size: 11px;
+                    height: 25px;
+                    font-weight: bold;
+                }
+                
+                .odd
+                {
+                    background-color: #D6E9FF;
+                    font-family: Verdana;
+                    font-size: 10px;
+                    height: 20px;
+                }
+                
+                .even
+                {
+                    background-color: White;
+                    font-family: Verdana;
+                    font-size: 10px;
+                    height: 20px;
+                }
+                
+                .footer
+                {
+                    background-color: #0D67B5;
+                    color: White;
+                    font-family: Verdana;
+                    font-size: 11px;
+                    height: 8px;
+                }
+            </style>
+            <style type="text/css">
+                body table
+                {
+                    color: #5B5252;
+                    font-size: 12px;
+                    font-family: Calibri;
+                }
+                .tablestyle
+                {
+                    font-family: Calibri;
+                    border: 1px dashed #96C56F;
+                    border-top-left-radius: 15px;
+                    border-top-right-radius: 15px;
+                    border-bottom-left-radius: 15px;
+                    border-bottom-right-radius: 15px;
+                }
+                .formTitle
+                {
+                    font-family: Arial;
+                    font-size: 10pt;
+                    color: #ffffff;
+                    font-weight: bold;
+                    height: 25px;
+                    padding-left: 5px; /*background:url(../images/h31.png) repeat-x #343036;*/
+                    background: url(../images/h31.png) repeat-x #447A2B;
+                }
+                input[type=text]
+                {
+                    font-family: Calibri;
+                    font-size: 9pt;
+                }
+                select
+                {
+                    font-family: Calibri;
+                    font-size: 9pt;
+                }
+                .tableHeaderstyle
+                {
+                    border-left: 1px solid #4D0000;
+                    border-right: 1px solid #4D0000;
+                    border-top: 1px solid #4D0000;
+                    border-top-left-radius: 5px;
+                    border-top-right-radius: 5px;
+                    border-bottom-left-radius: 5px;
+                    border-bottom-right-radius: 5px;
+                }
+                .infoTable
+                {
+                    background-color: #ffffff;
+                    font-size: 8pt;
+                    color: #000000;
+                    font-family: Calibri;
+                    border: solid 1px gray;
+                }
+                .grdFooter
+                {
+                    font-family: Calibri;
+                    font-size: x-small;
+                    color: #6C609E;
+                    background-image: url(but_bar.gif);
+                    background-repeat: repeat-x;
+                }
+                .lblClass
+                {
+                    font-family: Calibri;
+                    font-size: 9pt;
+                    font-weight: bold;
+                    text-align: center;
+                    padding-left: 5px;
+                    color: #CA4D12;
+                    color: Red;
+                }
+                .fldSet
+                {
+                    color: Green;
+                    font-size: 9pt;
+                    font-weight: bold;
+                }
+                .clsLegend
+                {
+                    color: #5B5252;
+                    font-size: 8pt;
+                    font-weight: bold;
+                }
+                .MainTable
+                {
+                    background-color: #FFFFFF;
+                    width: 100%;
+                    color: #000000;
+                    font-size: 6px;
+                    font-family: Calibri;
+                    text-align: center;
+                }
+                .TableRow
+                {
+                    font-family: Calibri;
+                    font-size: 10pt;
+                    font-weight: bold;
+                    text-align: Left;
+                    padding-left: 15px;
+                    color: #45484A;
+                    height: 20px;
+                    background-repeat: repeat-x;
+                    background-color: #8BC53E;
+                }
+                
+                .grdPaging
+                {
+                    font-family: Calibri;
+                    font-size: x-small;
+                    color: Red;
+                    height: 15px;
+                    vertical-align: middle;
+                    background-image: url(but_bar.gif);
+                    background-repeat: repeat-x;
+                }
+                .grdOdd
+                {
+                    font-family: Calibri;
+                    color: Black;
+                    font-size: 9pt;
+                    background-color: white;
+                    height: 20px;
+                }
+                
+                .grdEven
+                {
+                    font-family: Calibri;
+                    color: Black;
+                    font-size: 9pt;
+                    background-color: #E0F4C5;
+                    height: 20px;
+                }
+                .repHeader
+                {
+                    font-family: Calibri;
+                    font-size: x-small;
+                    font-weight: bold;
+                    text-align: Center;
+                    color: White;
+                    height: 20px;
+                    background-image: url(../../Image/h31.png);
+                    background-repeat: repeat-x;
+                    word-spacing: 2px;
+                    background-color: #2C420F;
+                }
+                .repOdd
+                {
+                    font-family: Calibri;
+                    color: Black;
+                    font-size: 9pt;
+                    background-color: white;
+                    height: 20px;
+                }
+                .repEven
+                {
+                    font-family: Calibri;
+                    color: Black;
+                    font-size: 9pt;
+                    background-color: #E0F4C5;
+                    height: 20px;
+                }
+                .HeaderText
+                {
+                    color: #6C880E;
+                    font-weight: bold;
+                    font-size: 8pt;
+                }
+                
+                .bt1, .bt2, .bt3, .btdisable, .bt4, .bt_Red, .bt_lightyellow, .bt_LightRed, .bt_Green
+                {
+                    -webkit-border-radius: 5px;
+                    border-radius: 5px;
+                    -webkit-box-shadow: 0px 2px 2px 2px #009955;
+                    box-shadow: 0px 2px 2px 2px #CCC;
+                    border: none;
+                    padding: 5px 8px;
+                    cursor: pointer;
+                }
+                .bt1:hover, .bt2:hover, .bt3:hover, .bt4:hover, .bt_lightyellow:hover
+                {
+                    background-color: #FFF;
+                    color: #2E2E2E;
+                }
+                .bt1
+                {
+                    background-color: #09F;
+                    width: 80px;
+                }
+                .bt2
+                {
+                    background-color: #004300;
+                    width: 80px;
+                    color: #FFF;
+                    font-weight: bold;
+                }
+                .bt3
+                {
+                    background-color: #FC0;
+                    width: 80px;
+                }
+                .bt4
+                {
+                    background-color: #1788B4;
+                    color: #FFF;
+                    font-weight: bold;
+                }
+                .bt_Red
+                {
+                    background-color: #CC0C0C;
+                    color: #FFF;
+                    font-weight: bold;
+                    width: 180px;
+                }
+                .bt_Green
+                {
+                    background-color: #2FAB2F;
+                    color: #FFF;
+                    font-weight: bold;
+                    width: 180px;
+                }
+                .bt_LightRed
+                {
+                    background-color: #EF6868;
+                    color: #FFF;
+                    font-weight: bold;
+                    width: 180px;
+                }
+                .bt_lightyellow
+                {
+                    background-color: #CC9C0E;
+                    color: #FFF;
+                    font-weight: bold;
+                    width: 80px;
+                }
+                .btdisable
+                {
+                    background-color: #9B9B9B;
+                    color: #FFF;
+                    text-transform: uppercase;
+                    font-weight: bold;
+                    width: 180px;
+                }
+                #triangle-left
+                {
+                    width: 0;
+                    height: 0;
+                    border-top: 8px solid transparent;
+                    border-right: 16px solid #0D67B5;
+                    border-bottom: 8px solid transparent;
+                }
+                #triangle-right
+                {
+                    width: 0;
+                    height: 0;
+                    border-top: 8px solid transparent;
+                    border-left: 16px solid #0D67B5;
+                    border-bottom: 8px solid transparent;
+                }
+                .autosuggest
+                {
+                    padding: 10px 5px;
+                    font: bold 14px 'lucida sans' , 'trebuchet MS' , 'Tahoma';
+                    border: 1px solid #ccc;
+                    box-shadow: 0 1px 1px #ddd inset, 0 1px 0 #fff;
+                    border-radius: 3px;
+                    color: Gray;
+                }
+                .autosuggest_ddl
+                {
+                    padding: 10px 5px;
+                    font: bold 11px 'lucida sans' , 'trebuchet MS' , 'Tahoma';
+                    border: 1px solid #ccc;
+                    box-shadow: 0 1px 1px #ddd inset, 0 1px 0 #fff;
+                    border-radius: 3px;
+                    color: Gray;
+                }
+                .submitgo
+                {
+                    float: right;
+                    border: 1px solid #00748f;
+                    height: 25px;
+                    width: 60px;
+                    padding: 0;
+                    cursor: pointer;
+                    font: bold 15px Arial, Helvetica;
+                    color: #fafafa;
+                    text-transform: uppercase;
+                    background-color: #0483a0;
+                    background-image: linear-gradient(top, #31b2c3, #0483a0);
+                    -moz-border-radius: 3px;
+                    -webkit-border-radius: 3px;
+                    border-radius: 3px;
+                    text-shadow: 0 1px 0 rgba(0, 0 ,0, .3);
+                    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 0 #fff;
+                }
+                .gobtn
+                {
+                    float: right;
+                    border: 1px solid #00748f;
+                    height: 18px;
+                    width: 22px;
+                    padding: 0;
+                    cursor: pointer;
+                    font: bold 8px Arial, Helvetica;
+                    color: #fafafa;
+                    text-transform: uppercase;
+                    background-color: #0483a0;
+                    background-image: linear-gradient(top, #31b2c3, #0483a0);
+                    -moz-border-radius: 3px;
+                    -webkit-border-radius: 3px;
+                    border-radius: 3px;
+                    text-shadow: 0 1px 0 rgba(0, 0 ,0, .3);
+                    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.3) inset, 0 1px 0 #fff;
+                }
+            </style>
+            <script type="text/javascript">
+                //---------------END BLOCK---------------------------------
+                window.onload = function () {
+                    var def = document.getElementById('leftPane').style;
+                    var def_cont = document.getElementById('contentPane').style;
+                    def.height = h;
+                    if (hscroll == "") {
+                        def_cont.height = g;
+                    }
+                    else {
+                        def_cont.minHeight = g;
+                        def_cont.overFlow = 'auto';
+                        def_cont.overflowY = 'hidden';
+                    }
+                    if (vScroll == "") {
+                        def_cont.overflowX = 'hidden';
+                    }
+
+                    var myMenu;
+                    myMenu = new SDMenu("my_menu");
+                    myMenu.init();
+                }
+            </script>
+            <script type="text/javascript">
+                function show() {
+                    alert("This sub menu is not activated yet. !!");
+                }
+                function show1() {
+                    // alert("This sub menu is not activated yet. !!");
+                }
+            </script>
+            <script type="text/javascript">
+                var GB_ROOT_DIR = '<%= ResolveUrl("~/greybox/") %>';
+            </script>
+            <script type="text/javascript">
+                GB_myShow = function (caption, url, height, width, is_reload_on_close) {
+                    var options = {
+                        caption: caption,
+                        height: height || 500,
+                        width: width || 500,
+                        center_win: true,
+                        fullscreen: false,
+                        overlay_click_close: true,
+                        show_loading: true,
+                        reload_on_close: is_reload_on_close || false
+                    }
+                    var win = new GB_Window(options);
+                    return win.show(url);
+                }
+            </script>
+        </asp:PlaceHolder>
+        <asp:ScriptManager ID="ScriptManager1" EnablePageMethods="true" runat="server">
+        </asp:ScriptManager>
+        <table border="0" cellpadding="0" cellspacing="0" width="100%">
+            <tr>
+                <td align="center" style="width: 100%;" valign="middle">
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr>
+                            <td align="center" style="width: 10%;">
+                                <img id="Img1" src="~/img/logo.png" runat="server" style="width:100px;" />
+                            </td>
+                            <td align="left" style="width: 75%; padding-right: 20px; font-family: Calibri; font-size: 16px;">
+                                <div id="divMenu" runat="server" style="height: 90px; width: 100%; border: 1px dashed #4D0000;
+                                    border-top-left-radius: 15px; border-top-right-radius: 15px; border-bottom-left-radius: 15px;
+                                    border-bottom-right-radius: 15px;">
+                                    <div align="center" style="float: left; width: 100%; margin-top:10px;" class="">
+                                        <div style="float: left; width:14%;">
+                                            <a href="Default.aspx"><img src="../Iconmaster/Home.png" border="0" width="40" height="40"></a>
+                                            <br>
+                                            <span class="menu">Home</span></div>
+                                        <div style="float: left; width:14%;">
+                                            <a href="CreateMDSSWI.aspx" data-popupmenu="1307"><img src="../Iconmaster/Invetory.png" border="0" width="40" height="40"></a>
+                                            <br><span class="menu">Generate TO</span></div>
+
+                                        <div style="float: left; width:14%;">
+                                            <a href="GeneratedTomss.aspx" data-popupmenu="1308">
+                                                <img src="../Iconmaster/SellReport.png" border="0" width="40" height="40"></a>
+                                            <br><span class="menu">TO List</span></div>
+                                        <div style="float: left; width:14%;">
+                                            <a href="GeneratetoWh.aspx" data-popupmenu="1308">
+                                                <img src="../Iconmaster/Invetory.png" border="0" width="40" height="40"></a>
+                                            <br><span class="menu">Warehouse TO</span></div>
+                                        <div style="float: left; width:14%;">
+                                            <a href="WarehouseInventry.aspx" data-popupmenu="1308">
+                                                <img src="../Iconmaster/Invetory.png" border="0" width="40" height="40"></a>
+                                            <br><span class="menu">Warehouse Inventory</span></div>
+                                       <div style="float: left; width:14%;">
+                                            <a href="PSaleReport.aspx" data-popupmenu="1308">
+                                                <img src="../Iconmaster/SellReport.png" border="0" width="40" height="40"></a>
+                                            <br><span class="menu">Sales Report</span></div>
+
+                                        <div style="float: left; width:14%;">
+                                            <a href="Purchaseorderlist.aspx" data-popupmenu="1308">
+                                                <img src="../Iconmaster/PurchaseOrder.png" border="0" width="40" height="40"></a>
+                                            <br><span class="menu">Purchase Order List</span></div>
+
+                                    </div>
+
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td id="td2" runat="server" align="right" style="background-color: #AAC08D; height: 25px;
+                    padding-right: 30px;">
+                    <div class="sitemap">
+                        <iframe src="http://free.timeanddate.com/clock/i2wtr87j/n176/fn6/fs10/fcfff/tc336c80/ftb/bas0/bat1/bacfff/tt0/tw1/tm1/td2/th2/tb1"
+                            frameborder="0" width="164" height="16"></iframe>
+                    </div>
+                    <div class="user_name">
+                        Welcome,
+                        <asp:Label ID="lblBranch" runat="server" Text=""></asp:Label>
+                        User:
+                        <asp:Label ID="lblUserName" runat="server" Text=""></asp:Label>
+                       <%-- ChangePassword.aspx--%>
+                        <a id="achpass" runat="server" title="Change Password" href="javascript:;"
+                            rel="gb_page_center[570,215]">| Change Password</a>
+                        <asp:LinkButton ID="lbkInbox" CausesValidation="false" runat="server" Visible="false"
+                            OnClick="lbkInbox_Click">My Inbox</asp:LinkButton>
+                        |
+                        <asp:LinkButton ID="lnkMyHome" CausesValidation="false" runat="server" OnClick="lnkMyHome_Click">My Home</asp:LinkButton>
+                        |
+                        <asp:LinkButton ID="lnkmyprofile" Enabled="false" CausesValidation="false" runat="server" OnClick="lnkmyprofile_Click">My Profile</asp:LinkButton>
+                        |
+                        <asp:LinkButton ID="lnkLogOut" CausesValidation="false" runat="server" OnClick="lnkLogOut_Click1">Log Out</asp:LinkButton>
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td align="center" style="height: 25px; font-family: Calibri;">
+                    <table width="100%" cellpadding="0" cellspacing="0">
+                        <tr>
+                            <td width="96%" style="background-color: #2D2D2D; color: #ffffff;">
+                                <table width="100%">
+                                    <tr>
+                                        <td width="3%" align="center">
+                                            <div id="triangle-left">
+                                            </div>
+                                        </td>
+                                        <td width="96%">
+                                            <%--<iframe src="../Newsevents.aspx" frameborder="0" scrolling="no" width="100%" height="25px">
+                                            </iframe>--%>
+                                        </td>
+                                        <td width="3%" align="center">
+                                            <div id="triangle-right">
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                            <td align="center" width="4%" style="background-color: #2D2D2D;">
+                                <asp:ImageButton ID="ImageButton1" runat="server" Height="25px" ImageUrl="images/more-icon.png"
+                                    ToolTip="More.." OnClick="ImageButton1_Click" />
+                            </td>
+                        </tr>
+                        <tr id="trrows">
+                            <td align="center" colspan="2" height="30px">
+                                <table>
+                                    <tr>
+                                        <td style="padding: 5px 10px 5px 10px; color: Gray; font-family: Calibri; font-size: 16px;">
+                                            Enter your search option
+                                        </td>
+                                        <td style="padding: 5px 10px 5px 10px;">
+                                            <asp:TextBox ID="TextBox1" runat="server" Width="300px" CssClass="autosuggest" EnableViewState="true"
+                                                ViewStateMode="Enabled"></asp:TextBox>
+                                        </td>
+                                        <td style="padding: 5px 10px 5px 10px;">
+                                            <asp:DropDownList ID="DropDownList1" runat="server" CssClass="autosuggest_ddl">
+                                                <asp:ListItem Value="0">-- Select --</asp:ListItem>
+                                                <asp:ListItem Value="Invoice">Invoice</asp:ListItem>
+                                                <asp:ListItem Value="Order">Order</asp:ListItem>
+                                                <asp:ListItem Value="UID">DID/UID</asp:ListItem>
+                                               <%-- <asp:ListItem Value="Mobile">Mobile No</asp:ListItem>--%>
+                                            </asp:DropDownList>
+                                        </td>
+                                        <td style="padding: 5px 10px 5px 10px;">
+                                            <asp:Button ID="Button1" runat="server" Text="Go" CssClass="submitgo" OnClick="Button1_Click" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td colspan="2" valign="top" width="100%" style="background-color: White;">
+                                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                </asp:ContentPlaceHolder>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            <tr>
+                <td valign="top" align="center">
+                    <div>
+                        Best viewed in IE-7.0 &amp; above and in all major browsers.</div>
+                    <div>
+                        Copyright © 2021</div>
+                </td>
+            </tr>
+        </table>
+        </form>
+    </div>
+</body>
+</html>

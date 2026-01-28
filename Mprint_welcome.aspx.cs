@@ -1,0 +1,98 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Data;
+using System.Data.SqlClient;
+using System.IO;
+using System.Configuration;
+using System.Collections.Generic;
+using System.Web.Services;
+using PQScan.BarcodeCreator;
+
+public partial class Mprint_welcome : System.Web.UI.Page
+{
+    SqlDataReader sdr = null;
+    DataUtility objDUT = new DataUtility();
+    long regno = 0;
+    string url = "";
+    CompanySettings comSettings; 
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        if (!Page.IsPostBack)
+        {
+
+            comSettings = Session["CompanySettings"] as CompanySettings;
+
+            if (Request.QueryString.Count > 0)
+            {
+                regno = Convert.ToInt64(Request.QueryString[0]);
+            }
+           
+            CompanyDetails();
+            LabelFill();
+           
+           
+        }
+
+    }
+    public void CompanyDetails()
+    {
+
+
+        lblname.Text = comSettings.CompanyName.ToString();
+        //lbladdress.Text = comSettings.Company_Address;
+
+        //lblpincode.Text = comSettings.PinCode;
+        ////lblcity.Text = comSettings.City;
+        //lblstate.Text = "";
+        ////P_Mobile.Text = comSettings.Company_Mobile;
+        //com_phone.Text = comSettings.Company_Phone;
+        lblEmail.Text = comSettings.Company_Email;
+    }
+
+    private void LabelFill()
+    {
+        SqlParameter[] param = new SqlParameter[1];
+        param[0] = new SqlParameter("@regno", SqlDbType.VarChar, 100);
+        param[0].Value = regno;
+        sdr = objDUT.GetDataReaderSP(param, "Sp_viewprofileMerchanr");
+        if (sdr.HasRows)
+        {
+            while (sdr.Read())
+            {
+
+
+                lbl_fullname.Text = sdr["Name"].ToString();
+               
+                lbl_regname.Text = sdr["RegistrationDate"].ToString();
+                lbl_email.Text = sdr["emailID"].ToString();
+                lbl_mobile.Text = sdr["mobile"].ToString();
+                lbl_username.Text = sdr["loginid"].ToString();
+                lbl_nominne.Text = sdr["nomName"].ToString();
+                lbl_nomRelation.Text = sdr["Relation"].ToString();
+                lbl_address.Text = sdr["address"].ToString();
+                lbl_state.Text = sdr["ostate"].ToString();
+                landmark.Text = sdr["landmark"].ToString();
+                lbl_pincode.Text = sdr["pincode"].ToString();
+                lbl_country.Text = sdr["CountryName"].ToString();
+                lbl_city.Text = sdr["oCity"].ToString();
+                // lbl_add_fullname.Text = lbl_fullname.Text;
+                // lbl_emailID.Text = lbl_email.Text;
+           
+
+
+                string image_name = sdr["profileImage"].ToString();
+                profile_long_Image.ImageUrl = @"~/" + image_name;
+
+            }
+        }
+        sdr.Close();
+        sdr.Dispose();
+    }
+
+  
+}

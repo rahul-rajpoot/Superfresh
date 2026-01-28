@@ -1,0 +1,25 @@
+﻿.print_back input {
+	display:none
+}
+.print_back {
+	width:100%;
+	overflow:hidden
+}
+.print_back img {
+	display:block
+}
+.slBot img {
+	display:block
+}
+.format th
+{
+	font: bold 1em Verdana, Arial, Helvetica, sans-serif;
+	color: #04394d;
+	border:solid 1px #ccc;
+	text-align:left
+}
+.pg_break 
+{
+	page-break-after: always;	
+}
+/*overflow:test*/

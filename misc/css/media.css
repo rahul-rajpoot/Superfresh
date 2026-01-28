@@ -1,0 +1,201 @@
+/*
+* Skeleton V1.2
+* Copyright 2011, Dave Gamache
+* www.getskeleton.com
+* Free to use under the MIT license.
+* http://www.opensource.org/licenses/mit-license.php
+* 6/20/2012
+*/
+
+
+/* Media Queries */
+
+
+/* Smaller than standard 960 (devices and browsers) */
+   @media only screen and (max-width: 959px) {
+   }
+
+
+/* Tablet Portrait size to standard 960 (devices and browsers) */
+   @media only screen and (min-width: 768px) and (max-width: 959px) {
+
+.dragslider h2 {
+font-size: 7em;
+}
+
+#countdown-wrapper-2 {
+display: none;
+visibility: hidden;
+}
+
+   }
+
+
+/* All Mobile Sizes (devices and browser) */
+   @media only screen and (max-width: 767px) {
+   }
+
+
+/* Mobile Landscape Size to Tablet Portrait (devices and browsers) */
+   @media only screen and (min-width: 480px) and (max-width: 767px) {
+
+.info span.info-keys,
+.info span.info-switch {
+display: none;
+}
+
+.info span {
+width: 100px;
+height: 100px;
+font-size: 9px;
+}
+	
+.dragslider h2 {
+font-size: 45px;
+text-align: left;
+}
+
+.dragslider h2 span {
+font-size: 16px;
+text-align: left;
+}
+
+button.slider-switch {
+display: none;
+}
+
+.pages .content h2 {
+font-size: 45px;
+text-align: center;
+margin: 40px auto;
+}
+
+.pages .content h2 span {
+font-size: 16px;
+text-align: center;
+}
+
+.pages .content {
+font-size: 100%;
+}
+
+ul#countdown li span {
+font-size: 45px;
+line-height: 45px;
+height: 45px;
+}
+
+ul#countdown li span.seconds {
+font-size: 45px;
+line-height: 45px;
+height: 45px;
+}
+
+ul#countdown li p.timeRefDays,
+ul#countdown li p.timeRefHours,
+ul#countdown li p.timeRefMinutes {
+font-size: 15px;
+}
+
+ul#countdown li p.timeRefSeconds {
+font-size: 15px;
+}
+
+#countdown-wrapper-2 {
+display: none;
+visibility: hidden;
+}
+
+.info-title {
+font-size: 25px;
+line-height: 25px;
+}
+
+   }
+
+
+/* Mobile Portrait Size to Mobile Landscape Size (devices and browsers) */
+   @media only screen and (max-width: 479px) {
+
+.info span.info-keys,
+.info span.info-switch {
+display: none;
+}
+
+.info span {
+width: 100px;
+height: 100px;
+font-size: 9px;
+}
+	
+.dragslider h2 {
+font-size: 45px;
+text-align: left;
+}
+
+.dragslider h2 span {
+font-size: 16px;
+text-align: left;
+}
+
+button.slider-switch {
+display: none;
+}
+
+.pages .content h2 {
+font-size: 45px;
+text-align: center;
+margin: 40px auto;
+}
+
+.pages .content h2 span {
+font-size: 16px;
+text-align: center;
+}
+
+.pages .content {
+font-size: 100%;
+}
+
+ul#countdown li span {
+font-size: 45px;
+line-height: 45px;
+height: 45px;
+}
+
+ul#countdown li span.seconds {
+font-size: 45px;
+line-height: 45px;
+height: 45px;
+}
+
+ul#countdown li p.timeRefDays,
+ul#countdown li p.timeRefHours,
+ul#countdown li p.timeRefMinutes {
+font-size: 15px;
+}
+
+ul#countdown li p.timeRefSeconds {
+font-size: 15px;
+}
+
+#countdown-wrapper-2 {
+display: none;
+visibility: hidden;
+}
+
+.info-title {
+font-size: 25px;
+line-height: 25px;
+}
+
+   }
+   
+
+/* important */
+@media screen and (min-aspect-ratio: 1280/850) {
+    .img-dragger .img-wrap  img {
+        width: calc(100% + 0.2px);
+        height: auto;
+    }
+}

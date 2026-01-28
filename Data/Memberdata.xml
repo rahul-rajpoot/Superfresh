@@ -1,0 +1,38 @@
+<?xml version="1.0"?>
+<!--Categories Element View on X Axis-->
+<Chart>
+<categories>
+<item>14 Dec 2018</item>
+<item>15 Dec 2018</item>
+<item>16 Dec 2018</item>
+<item>17 Dec 2018</item>
+<item>18 Dec 2018</item>
+<item>19 Dec 2018</item>
+<item>20 Dec 2018</item>
+<item>21 Dec 2018</item>
+<item>22 Dec 2018</item>
+<item>23 Dec 2018</item>
+<item>24 Dec 2018</item>
+<item>25 Dec 2018</item>
+<item>26 Dec 2018</item>
+</categories>
+<series>
+<!--Name Elemnet use for Title-->
+<name>Join Member</name>
+<!--Data Element View on Y Axis No of Member-->
+<data>
+<point>0</point>
+<point>0</point>
+<point>0</point>
+<point>0</point>
+<point>0</point>
+<point>0</point>
+<point>0</point>
+<point>2</point>
+<point>0</point>
+<point>2</point>
+<point>3</point>
+<point>0</point>
+<point>0</point>
+</data></series>
+</Chart>

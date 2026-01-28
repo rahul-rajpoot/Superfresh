@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!--[if IE 8]> <html lang="en" class="ie8"> <![endif]-->
+<!--[if IE 9]> <html lang="en" class="ie9"> <![endif]-->
+<!--[if !IE]><!--> <html lang="en"> <!--<![endif]-->
+<!-- BEGIN HEAD -->
+<html xmlns="http://www.w3.org/1999/xhtml" >
+ <head>
+    <title> -: Welcome To STT Venture :- </title>
+   <meta charset="utf-8" />
+   <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+   <meta content="" name="description" />
+   <meta content="" name="author" />
+   <link href="../assets/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+   <link href="../assets/bootstrap/css/bootstrap-responsive.min.css" rel="stylesheet" />
+   <link href="../assets/font-awesome/css/font-awesome.css" rel="stylesheet" />
+   <link href="../css/style.css" rel="stylesheet" />
+   <link href="../css/style_responsive.css" rel="stylesheet" />
+   <link href="../css/style_default.css" rel="stylesheet" id="style_color" />
+
+	
+   <style>
+  body
+   {
+       color:Black;
+       
+   }
+   .table th 
+   {
+       font-weight:normal;
+   }
+   ul.amounts li {
+ border: 0px;
+background-color:White;
+}
+.table-striped tbody>tr:nth-child(odd)>td, .table-striped tbody>tr:nth-child(odd)>th
+{
+    background-color:White;   
+    
+    }
+    .table th, .table td {
+  border-top: 1px dotted #ddd;
+}
+   </style>
+  
+   
+</head> 
+<body>
+  
+<div id="d" align="center" style="text-align:center;vertical-align:middle;width:99%">
+
+</div>
+
+<script language="javascript" type="text/javascript">
+
+
+
+
+    var str = window.opener.document.getElementById("printT").innerHTML;
+    document.getElementById("d").innerHTML = str;
+    document.getElementById("p").style.display = "none";
+    
+    var i = document.writeln('<center><img id="imgP" src="../../images/but_print.gif" alt="Print" title="Print" onclick="javascript:return PriT();" /></center>');
+    document.getElementById("tdButton").appendChild(i);
+
+    function PriT() {
+        document.getElementById("imgP").style.display = "none";
+        window.print();
+    }
+    </script>
+<center><img id="imgP" src="../img/print_f2.png" style="cursor:pointer; margin-top:100px;
+		" alt="Print" title="Print" onclick="javascript:return PriT();" />
+ 
+</center>
+<br />
+</body>
+   
+</html>

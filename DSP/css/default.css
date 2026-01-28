@@ -1,0 +1,18 @@
+@charset "UTF-8";
+ul.dropdown {font-weight: normal;font-family:Tahoma, Geneva, sans-serif;	font-size: 10px;}
+ul.dropdown li { padding: 0px 0px; background-color: #FDDC5C; color: #000;}
+ul.dropdown li:hover {	background-color: #E6C14E;	color: #000;}
+.bt {float:left;padding: 10px 13px;}
+.bt:hover {background-color: #E6C14E; color: #FFFFFF;}
+ul.dropdown a:link,
+ul.dropdown a:visited	{	color: #000;	text-decoration: none;}
+ul.dropdown a:hover		{ color: #FFFFFF; }
+ul.dropdown a:active	{ color: #000; }
+ul.dropdown ul {width: 70px; margin-top: 1px;}
+ul.dropdown ul li {font-weight: normal;}
+ul.dropdown *.dir { padding-right: 0px;}
+ul.dropdown-horizontal ul *.dir { padding-right: 0px;}
+ul.dropdown-upward *.dir {}
+ul.dropdown-vertical *.dir,
+ul.dropdown-upward ul *.dir {}
+ul.dropdown-vertical-rtl *.dir {}

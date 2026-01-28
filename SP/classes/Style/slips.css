@@ -1,0 +1,228 @@
+﻿.slMain {
+	width:100%;
+	height:auto;
+	font:normal normal 10px Arial, Helvetica, sans-serif;
+	color:#000;
+	border:solid 2px #04394d;
+	/*overflow:hidden*/
+}
+.pg_break 
+{
+	page-break-after: always;	
+}
+.print_back {
+	background: #a77b01 url(../images/slip_head.gif);
+	text-align:right;
+	height:24px;
+	overflow:hidden
+}
+.print_back img {
+	display:none
+}
+.print_back input
+{
+	width: 70px;
+	height: 22px;
+	background-color: #614a15;
+	color:#FFFFFF;
+	font-weight:bold;
+	border:none;
+	border-left:solid 1px #fff;
+}
+.slLogo {
+	width:98%;
+	border-bottom:dotted 2px #614a15;
+	overflow:auto;
+	padding:0% 1%;
+}
+.slLogo_side {
+	width:25%;
+	float:left;
+	padding-top: 45px;
+	text-align: left;
+	font-size:1.1em;
+	font-weight:bold;
+	color: #333;
+}
+.slLogo_side_r {
+	width:25%;
+	float:right;
+	font-size:1.1em;
+	font-weight:bold;
+	text-align: right;
+	color: #333;
+}
+.slLogo_mdu {
+	width:49.9%;
+	float:left;
+	text-align:center;
+	font:normal bold 1.3em Arial, Helvetica, sans-serif
+}
+.font_sml {
+	font:normal bold 1.0em Arial, Helvetica, sans-serif;
+	color:#900
+}
+.font_sml2 {
+	font:normal bold 1.1em Arial, Helvetica, sans-serif;
+	color:#900
+}
+.font_sml_slip {
+	font:normal bold 1em Arial, Helvetica, sans-serif;
+	color:#900
+}
+.right {
+	text-align:right
+}
+.slHeading {
+	clear:both;
+	padding:2px;
+	font:normal bold 1.3em Verdana, Arial, Helvetica, sans-serif;
+	color:#000;
+	height:20px;
+	width:auto;
+	/*border-bottom:dotted 2px #04394d;*/
+}
+.slCont {
+	width:90%;
+	height:auto;
+	margin:auto;
+	clear:both;
+	margin-bottom:10px
+}
+.text_dull
+{
+	font-size: 11px;
+	color: #000;
+	font-family: Verdana, Arial, Helvetica, sans-serif;
+	text-align:center;
+	clear:both
+}
+.slBot {
+	background: #614a15 url(../images/slip_bot.gif);
+	text-align:right;
+	height:12px;
+	width:auto;
+	overflow:hidden;
+	font-size:0px
+}
+.slBot img {
+	display:none
+}
+.float {
+	float:left;
+	width:auto
+}
+.float_r {
+	float:right;
+	width:auto
+}
+.border {
+	border-bottom:dotted 2px #614a15;
+}
+.border_t {
+	border-top:dotted 2px #614a15;
+}
+.seperator {
+	overflow:hidden;
+	width:100%;
+	clear:both;
+	float:none;
+	text-align:center;
+	height:23px
+}
+.seperator img {
+	position:relative;
+	width:26px;
+	height:11px;
+	margin:auto;
+	top:2px;
+	border:0px;
+	text-align:center
+}
+.text_red 
+{
+	color:#600;
+	font-weight:bold;
+	font-size:11px
+}
+
+/* for Repeater */
+.format
+{
+	width: 100%;
+	border: 2px solid #ccc;
+	font: normal 9pt Arial, Helvetica, sans-serif;
+}
+.format_noBorder
+{
+	border:none !important;
+}
+.format td
+{
+	padding: 2px;
+	border-bottom: 1px solid #ccc;
+}
+.format_noBorder td
+{
+	border-bottom:none !important;
+}
+.format th
+{
+	font: bold 1em Verdana, Arial, Helvetica, sans-serif;
+	color: #fff;
+	background: #cccccc;
+	text-align:left
+}
+.format th a, .format th a:hover
+{
+	color: #fff;
+	text-decoration: none;
+}
+.format .input_noborder input, .format .input_noborder a
+{
+	border-width: 0px;
+	font-size: 1em;
+	width: 100%;
+	background: transparent;
+}
+.format .input_noborder a, .format a
+{
+	color: #363;
+	text-decoration: none;
+}
+.format .input_noborder a:hover, .format a:hover
+{
+	color: #000;
+	text-decoration: none;
+}
+.format tfoot
+{
+	color: #630;
+	text-align: center;
+}
+.format .border_top td, .border_top
+{
+	border-top-width: 2px;
+	border-top-style: solid;
+	border-top-color: #383838;
+}
+.msg
+{
+	font:normal bold 1.1em Arial, Helvetica, sans-serif;
+	color:#900;
+	text-align:center;
+}
+.sig 
+{
+	font:normal bold 1.1em Arial, Helvetica, sans-serif;
+	color:#900;
+	text-align:left;
+	padding-top:20px;
+	padding-right:5px;
+	padding-left:75%	
+}
+/*overflow:test*/
+.hide 
+{
+	display:none
+}

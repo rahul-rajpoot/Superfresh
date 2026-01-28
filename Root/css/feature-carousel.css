@@ -1,0 +1,90 @@
+/********************
+ * FEATURE CAROUSEL *
+ ********************/
+.carousel-container {
+  position:relative;
+  width:521px;
+}
+#carousel {
+  height:280px;
+  width:521px;
+  position:relative;
+  margin-bottom:0.5em;
+  font-size:12px;
+  font-family: Arial;
+}
+.carousel-image {
+  border:0;
+  display:block;
+}
+.carousel-feature {
+  position:absolute;
+  top:-1000px;
+  left:-1000px;
+
+-moz-box-shadow:0 1px 21px -4px #AAAAAA;  
+	 box-shadow:0 1px 21px -4px #AAAAAA;
+	 
+  cursor:pointer;
+}
+.carousel-feature .carousel-caption {
+  position:absolute;
+  bottom:-20px;
+  width:100%;
+  z-index: 10000;
+}
+.carousel-feature .carousel-caption p {
+  margin:0;
+  display:block;
+  padding:5px;
+  font-weight:bold;
+  font-size:12px;
+  color:white;
+}
+.tracker-summation-container {
+  position:absolute;
+  color:white;
+  right:48px;
+  top:230px;
+  padding:3px;
+  display:none;
+  margin:3px;
+  background-color:#000;
+}
+.tracker-individual-container {
+  position:absolute;
+  color:white;
+  right:48px;
+  top:210px;
+  padding:0;
+  margin:0;
+  display:none !important;
+}
+.tracker-individual-container li {
+  list-style:none;
+}
+.tracker-individual-container .tracker-individual-blip {
+  margin:0 3px;
+  padding:0 3px;
+  color:white;
+  text-align:center;
+  background-color:#DDD;
+}
+.tracker-individual-container .tracker-individual-blip-selected {
+  color:white;
+  font-weight:bold;
+  background-color:#000;
+}
+#carousel-left {
+ bottom: 117px;
+    cursor: pointer;
+    left: 2px;
+    position: absolute;
+	}
+#carousel-right {
+  position:absolute;
+  bottom:117px;
+  right:2px;
+  cursor:pointer;
+
+}

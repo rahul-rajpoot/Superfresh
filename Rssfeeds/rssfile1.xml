@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" media="screen" href="/~d/styles/rss2enclosuresfull.xsl"?>
+<?xml-stylesheet type="text/css" media="screen" href="http://feeds.feedburner.com/~d/styles/itemcontent.css"?>
+<rss xmlns:media="http://search.yahoo.com/mrss/" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
+    <channel>
+        <title>Lamin [New Product Added New]</title>
+        <link>http://lamin.alpssoftech.us</link>
+        <description>Latest product additions to the content that appears on Lamin Software.</description>
+        <copyright>Lamin Alps Softech</copyright>
+        <atom10:link xmlns:atom10="http://www.w3.org/2005/Atom" rel="self" type="application/rss+xml" href="http://feeds.feedburner.com/laminrss" />
+        <feedburner:info xmlns:feedburner="http://rssnamespace.org/feedburner/ext/1.0" uri="laminrss" />
+        <atom10:link xmlns:atom10="http://www.w3.org/2005/Atom" rel="hub" href="http://pubsubhubbub.appspot.com/" />
+        <media:copyright>Lamin Alps Softech</media:copyright>
+        <media:thumbnail url="http://lamin.alpssoftech.us/img/logo.png" />
+        <media:keywords>lamin</media:keywords>
+        <media:category scheme="http://www.itunes.com/dtds/podcast-1.0.dtd">Business/Business News</media:category>
+        <itunes:owner>
+            <itunes:email>lamin.alpssoftech.us</itunes:email>
+            <itunes:name>Fida Husain</itunes:name>
+        </itunes:owner>
+        <itunes:author>Fida Husain</itunes:author>
+        <itunes:explicit>yes</itunes:explicit>
+        <itunes:image href="http://lamin.alpssoftech.us/img/logo.png" />
+        <itunes:keywords>lamin</itunes:keywords>
+        <itunes:subtitle>Lamin Pvt Ltd.</itunes:subtitle>
+        <itunes:summary>lamin</itunes:summary>
+        <itunes:category text="Business">
+            <itunes:category text="Business News" />
+        </itunes:category>
+        <image>
+            <url>http://lamin.alpssoftech.us/img/logo.png</url>
+            <title>W3Schools.com</title>
+            <link>http://www.w3schools.com</link>
+        </image>
+        <item>
+            <title>New ]]With Images VOX V102 4.2 Jelly Bean Dual SIM Calling Tablet With Keyboard</title>
+            <description>This is a powerful and affordable dual SIM Android calling tablet running on 4.2 Jelly Bean OS. The device comes equipped with a 1.2 GHz Dual Core processor and 512 MB RAM. It houses 4 GB internal memory and supports up to 32 GB microSD card. See your content in clarity on the 7 in (17.7 cm) capacitive touchscreen display which has a resolution of 800 x 480 pixels. The tablet has dual camera in it both of 0.3 mega pixels. It comes loaded with Wi-Fi connectivity and supports 3G dongle via USB. Its powered by a 2800 mAh battery, so you are never out of action with it. With integrated audio player and video player, the tablet becomes your perfect buddy for non-stop entertainment.
+            <img src="http://lamin.alpssoftech.us/img/logo.png" height="300" width="203" ></img>
+                <p src="http://lamin.alpssoftech.us/img/logo.png" height="300" width="203" ></p>
+            </description>
+            <link>http://www.homeshop18.com/vox-v102-4-2-jelly-bean-dual-sim-calling-tablet-keyboard/computers-tablets/tablets/product:32871427/cid:16325/?pos=1</link>
+            <guid>867b101a-855c-4ae8-bc82-296f9fac25b3</guid>
+             
+            <pubDate>Tue, 11 Nov 2014 10:56:31 GMT</pubDate>
+            <media:content url="http://www.hindustantimes.com/images/2010/11/0f61b7da-fe2a-45d0-b88c-26426b72c775cinemaphotourl.jpg" fileSize="4287" type="image/jpg" />
+            <author>lamin.alpssoftech.us (Fida Husain)</author>
+        </item>
+        <item>
+            <title> Posted By Dev Sir ,Swipe Slice 7 in (17.78 cm) Dual SIM Android Calling Tablet - Yellow</title>
+            <description>Watch entertainment come to life on the Swipe Slice 7 in 17.8 cm Dual SIM Android Calling Tablet. Powered by a 1.3 GHz dual core processor, 512 MB RAM and a Mali 400 graphics processor, this dual SIM tablet is specially designed for delivering the smoothest multitasking and multimedia performance for apps, games, movies, videos and everything else. Running on the Android 4.2.2 Jelly Bean OS, this tablet only gives you access to exciting apps and games on the Google Play Store but also features expandable storage up to 32 GB. Sporting a brilliant 7 in (17.78 cm) LCD multi-touch display, this tablet gives you a stunning visual experience for images, videos and all visual content. Capture life in motion with the 2 MP primary camera and 0.3 MP secondary camera. For hi-speed internet access and data sharing, the Swipe Slice tablet supports Wi-Fi, EDGE, Bluetooth and USB with OTG support.</description>
+            <link>http://www.homeshop18.com/swipe-slice-7-17-78-cm-dual-sim-android-calling-tablet-yellow/computers-tablets/tablets/product:32774899/cid:16325/?pos=6</link>
+            <guid>91961d70-42fa-48a4-bf9c-684a4334ebd4</guid>
+            <pubDate>Tue, 11 Nov 2014 10:56:31 GMT</pubDate>
+            <author>lamin.alpssoftech.us (Fida Husain)</author>
+        </item>
+        <item>
+            <title>Posted By Fida Husain , Dual Sim Dual Core 3G Calling Tablet Royal Edition Tablet</title>
+            <description>The Limited Edition Rajasthan Royals X3 Spectra is finally here. This 3G Calling Dual Sim tablet falgs off the much awaited ICE Signature Series. The eye catching Royal Blue-White colour and Panther Black with the metal back finish makes this device an object of temptation. Add to it a Dual core processor, 7 HD screen, Dual Cameras, 4GB of internal memory, slim profile and tons of other amazing features and this product becomes a must buy! Grab your before its gone!</description>
+            <link>http://www.homeshop18.com/dual-sim-dual-core-3g-calling-tablet-royal-edition-tablet/computers-tablets/tablets/product:32389389/cid:16325/?pos=21</link>
+            <guid>ffabc57e-7fc7-4613-85bc-7b7c6b345be1</guid>
+            <pubDate>Tue, 11 Nov 2014 10:56:31 GMT</pubDate>
+            <author>lamin.alpssoftech.us (Fida Husain)</author>
+        </item>
+        <language>en-us</language>
+        <media:credit role="author">Fida Husain</media:credit>
+        <media:rating>adult</media:rating>
+        <media:description type="plain">Lamin Pvt Ltd.</media:description>
+    </channel>
+</rss>

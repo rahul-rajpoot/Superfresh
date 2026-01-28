@@ -1,0 +1,584 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="AdminMaster.master.cs" Inherits="BOA_AdminMaster" %>
+<%@ Register Src="~/BOA/UserControl/Verticalmenu.ascx" TagName="CustomMenu" TagPrefix="UserControlMenu" %>
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+
+    <!-- Meta-Information -->
+    <title>Admin Backoffice</title>
+   <meta charset="utf-8"/>
+    <meta name="description" content=""/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <link rel="stylesheet" type="text/css" href="d_newdhr/fonts/simple-line-icons/style.css"/>
+    <link rel="stylesheet" type="text/css" href="d_newdhr/fonts/line-awesome/css/line-awesome.css"/>
+    <link rel="stylesheet" type="text/css" href="d_newdhr/fonts/meteocons/style.css"/>
+    <link rel="stylesheet" type="text/css" href="d_newdhr/fonts/font/css/all.css"/>
+    <link rel="stylesheet" href="d_newdhr/css/bootstrap.min.css"/>
+
+    <!-- Our Website CSS Styles -->
+    <link rel="stylesheet" href="d_newdhr/css/icons.css"/>
+    <link rel="stylesheet" href="d_newdhr/css/main.css"/>
+    <link rel="stylesheet" href="d_newdhr/css/responsive.css"/>
+    <link href="//maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css" rel="stylesheet"/>      
+    <script src="d_newdhr/js/jquery-2.1.3.js"></script>
+    <script src="d_newdhr/js/bootstrap.min.js"></script>
+    <asp:ContentPlaceHolder ID="head" runat="server">       
+        
+        <script>
+             var loginid = null;
+            jQuery(document).ready(function () {
+                // initiate layout and plugins
+                App.init();
+                
+
+            });
+        </script>
+       
+        <script src="../Controler%20JS/SearchJScript.js" type="text/javascript"></script>
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+
+
+         <script>
+             function checkoldPassword() {
+                 var old_password = $("#<%=txt_p_old.ClientID%>").val();
+                 var loginid = '';
+                 loginid = '<%= Session["username"] %>'
+                 $.ajax({
+                     type: "POST",
+                     url: "getData.asmx/CheckOldPasswordAdmin",
+                     data: "{ loginid:'" + loginid + "',oldpassword:'" + old_password + "'}",
+                     contentType: "application/json; charset=utf-8",
+                     dataType: "json",
+                     success: checkoldPasswordSuccess,
+                     error: function (xhr, status, error) {
+
+                     }
+
+                 });
+             }
+
+             function checkoldPasswordSuccess(Resultold) {
+                 var jsonData = Resultold.d;
+                 switch (Resultold.d) {
+                     case "true":
+                         $('#div1_old').removeClass().addClass("control-group success");
+                         $('#span1_old').removeClass().addClass("input-success tooltips");
+                         $('#i1_old').removeClass().addClass("icon-ok");
+
+                         break;
+                     case "false":
+                         $('#div1_old').removeClass().addClass("control-group error");
+                         $('#span1_old').removeClass().addClass("input-error tooltips");
+                         $('#i1_old').removeClass().addClass("icon-exclamation-sign");
+
+                         break;
+                 }
+
+             }
+
+             function NewPassword() {
+
+                 pass = $("#<%=txt_p_new.ClientID%>").val();
+                 if (pass == "") {
+                     $('#div1_new').removeClass().addClass("control-group error");
+                     $('#span1_new').removeClass().addClass("input-error tooltips");
+                     $('#i1_new').removeClass().addClass("icon-exclamation-sign");
+                     return false;
+                 }
+                 if (pass.length <= 3) {
+                     $('#div1_new').removeClass().addClass("control-group warning");
+                     $('#span1_new').removeClass().addClass("input-warning tooltips");
+                     $('#i1_new').removeClass().addClass("icon-warning-sign");
+                     return false;
+                 }
+                 else {
+                     $('#div1_new').removeClass().addClass("control-group success");
+                     $('#span1_new').removeClass().addClass("input-success tooltips");
+                     $('#i1_new').removeClass().addClass("icon-ok");
+                     return false;
+                 }
+             }
+
+             function RepasswordP() {
+                 repa = $("#<%=txt_p_re.ClientID%>").val();
+                 pass = $("#<%=txt_p_new.ClientID%>").val();
+                 if (pass != repa) {
+                     $('#div1_repassword').removeClass().addClass("control-group error");
+                     $('#span1_repassword').removeClass().addClass("input-error tooltips");
+                     $('#i1_repassword').removeClass().addClass("icon-exclamation-sign");
+                     return false;
+                 }
+                 if (repa.length <= 3) {
+                     $('#div1_repassword').removeClass().addClass("control-group warning");
+                     $('#span1_repassword').removeClass().addClass("input-warning tooltips");
+                     $('#i1_repassword').removeClass().addClass("icon-warning-sign");
+                     return false;
+                 }
+                 else {
+                     $('#div1_repassword').removeClass().addClass("control-group success");
+                     $('#span1_repassword').removeClass().addClass("input-success tooltips");
+                     $('#i1_repassword').removeClass().addClass("icon-ok");
+                     return false;
+                 }
+             }
+
+             function changepassword() {
+                 
+
+                 //if ($("span").hasClass("input-error")) {
+                 //    $('#ErrorDiv_Popup').html(" <button data-dismiss='alert' class='close'>×</button> * Please  Fill Correct Information. !");
+                 //    $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                 //    $('#ErrorDiv_Popup').show();
+                 //}
+                 //else {
+                 //    $('#ErrorDiv_Popup').hide();
+
+                 if ($("#<%=txt_p_old.ClientID%>").val() == "") {
+                $('#ErrorDiv_Popup').html(" <button data-dismiss='alert' class='close'>×</button>* Please  Fill Correct Information. !");
+                $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                $('#ErrorDiv_Popup').show();
+
+                    }
+                    updatePassword($("#<%=txt_p_old.ClientID%>").val(), $("#<%=txt_p_new.ClientID%>").val());
+                 //}
+             }
+             function updatePassword(oldpassword, newPassword) {
+                 
+                 var loginid = '';
+                 loginid = '<%= Session["username"] %>'
+                 $.ajax({
+                     type: "POST",
+                     url: "getData.asmx/UpdatePasswordAdmin",
+                     data: "{loginid:'" + loginid + "',oldpassword:'" + oldpassword + "' ,newpassword:'" + newPassword + "'}",
+                     contentType: "application/json; charset=utf-8",
+                     dataType: "json",
+                     success: updatepasswordSuccess,
+                     error: function (xhr, status, error) {
+                         $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button> Sorry, There are techinical error please try again. !!");
+                         $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                         $('#ErrorDiv_Popup').show();
+
+                     }
+                 });
+             }
+             function updatepasswordSuccess(ResultUpdatePassword) {
+                 var jsonData = ResultUpdatePassword.d;
+                 $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button>  Congratulations,   Your Password Successfully Changed. !!");
+                 $('#ErrorDiv_Popup').removeClass().addClass("alert alert-success");
+                 $('#ErrorDiv_Popup').show();
+                 switch (ResultUpdatePassword.d) {
+                     case "false":
+                         $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button> Failed, Password Not Changed. !!");
+                         $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                         $('#ErrorDiv_Popup').show();
+                         $('#ErrorDiv_Popup1').html("<button data-dismiss='alert' class='close'>×</button> Failed, Password Not Changed. !!");
+                         $('#ErrorDiv_Popup1').removeClass().addClass("alert alert-error");
+                         $('#ErrorDiv_Popup1').show();
+                         break;
+                     case "true":
+                         document.getElementById("btSubmit").disabled = true;
+                         $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button> Congratulations, <strong>" + loginid + "</strong> Your Password Successfully Changed. !!");
+                         $('#ErrorDiv_Popup').removeClass().addClass("alert alert-success");
+                         $('#ErrorDiv_Popup').show();
+                         $('#ErrorDiv_Popup1').html("<button data-dismiss='alert' class='close'>×</button> Congratulations, <strong>" + loginid + "</strong> Your Password Successfully Changed. !!");
+                         $('#ErrorDiv_Popup1').removeClass().addClass("alert alert-success");
+                         $('#ErrorDiv_Popup1').show();
+                         break;
+                 }
+             }
+
+
+        </script>
+
+        <%--Password Changed Popup Begin--%>
+    
+            <div id="myModalChangePass" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="myModalLabel2" aria-hidden="true" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                        ×</button>
+                    <h4 id="myModalChangePassLabel2">Change Password</h4>
+                </div>
+                                <div class="modal-body">
+                    <div id="ErrorDiv_Popup">
+                    </div>
+                    <div class="form-horizontal">
+                        <div id="div1_old" class="control-group">
+                            <!--Border Color-->
+                            <label class="control-label">
+                                Previous Password.</label>
+                            <div class="controls input-icon">
+                                <!--Icon put within Textbox-->
+                                <asp:TextBox ID="txt_p_old" onkeyup="checkoldPassword();" TextMode="Password" CssClass="form-control"
+                                    runat="server" data-placement="right" data-original-title="Enter Previous Password"></asp:TextBox>
+                                <span id="span1_old" data-original-title="please write a valid Previous Password">
+                                    <!--Tooltip-->
+                                    <i id="i1_old"></i>
+                                    <!--Icon-->
+                                </span>
+                            </div>
+                        </div>
+                        <div id="div1_new" class="control-group">
+                            <!--Border Color-->
+                            <label class="control-label">
+                                New Password</label>
+                            <div class="controls input-icon">
+                                <!--Icon put within Textbox-->
+                                <asp:TextBox ID="txt_p_new" onkeyup="NewPassword();" CssClass="form-control" TextMode="Password" runat="server" data-placement="right" data-original-title="Enter New Password"></asp:TextBox>
+                                <span id="span1_new" data-original-title="please write a valid New Password">
+                                    <!--Tooltip-->
+                                    <i id="i1_new"></i>
+                                    <!--Icon-->
+                                </span>
+                            </div>
+                        </div>
+                        <div id="div1_repassword" class="control-group">
+                            <!--Border Color-->
+                            <label class="control-label">
+                                Re-Password</label>
+                            <div class="controls input-icon">
+                                <!--Icon put within Textbox-->
+                                <asp:TextBox ID="txt_p_re" onkeyup="RepasswordP();" CssClass="form-control" TextMode="Password"
+                                    runat="server" data-placement="right" data-original-title="Enter Re-Password"></asp:TextBox>
+                                <span id="span1_repassword" data-original-title="please write a valid Re-Password">
+                                    <!--Tooltip-->
+                                    <i id="i1_repassword"></i>
+                                    <!--Icon-->
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                                <div class="modal-footer">
+                    <button class="btn btn-success" type="button" id="PasswordSubmit" onclick="javascrip:changepassword();">
+                        <i class="icon-ok icon-white"></i>Change Password</button>
+                    <button class="btn btn-danger" data-dismiss="modal" runat="server" type="button"
+                        id="Button2">
+                        <i class="icon-ban-circle icon-white"></i>Cancel</button>
+                </div>
+
+                            </div>
+                        </div>
+                    </div>
+            <%--  Password Change Popup End--%>
+        
+    </form>
+    <!-- Toggle Content -->
+    <div class="top-bar" >
+        <div class="logo" style="padding: 0px 0px 0px 0px;"> 
+            <a href="#" title="">
+                <%--<img runat="server" id="mainlogo" style="width: 130px;"/>--%>
+                <img id="ctl00_logo" src="../image/Logo.png" alt="Image Not Found" style="border-width:0px;width: 170px;"/>
+                <asp:Image AlternateText="Image Not Found"  ID="logo" runat="server" Style="width: 155px;display:none" /></a>
+            <div class="menu-options" style="margin-top: 6px;"><span class="menu-action"><i></i></span></div>
+        </div>
+        <form class="search-form hidden-phone hidden" action="MemberSearch.aspx" method="get">
+            <input type="text" id="Quick_member_Serch" placeholder="Search Here..." />
+            <button type="submit" id="btn_QuickMemberSearch"><i class="fa fa-search"></i></button>
+        </form>
+
+       
+        <div class="quick-links">
+            <ul>
+                <li class="dropdown" style="display: none;"><a href="#" class="dropdown-toggle" data-toggle="dropdown"><i
+                    class="icon-cog"></i></a>
+                    <ul class="dropdown-menu extended inbox">
+                        <li>
+                            <p>
+                                You have #
+                                        <asp:Label ID="lblCurrencyCount" runat="server"></asp:Label>
+                                Currency
+                            </p>
+                        </li>
+                        <asp:Repeater ID="Currency_MasterRep" runat="server" OnItemCommand="Currency_MasterRep_ItemCommand"
+                            OnItemDataBound="Currency_MasterRep_ItemDataBound">
+                            <ItemTemplate>
+                                <li><a href='CurrencySessionManage.aspx?CMID=<%#  Eval("CMID") %>&CountryID=<%#  Eval("CID") %>'>
+                                    <span class="photo">
+                                        <img src='<%# Eval("Flag") %>' alt="flag" /></span> <span class="subject"><span class="from">
+                                            <%# Eval("CurrencyName")%></span> <span class="time">
+                                                <%# Eval("CurrencySymbol") %>
+                                                <%# Eval("CurrencyRate", "{0:f}")%>
+                                                <%# Eval("CurrencyCode")%>
+                                            </span></span><span class="message">
+                                                <%# Eval("CountryName")%>
+                                            </span></a></li>
+                            </ItemTemplate>
+                        </asp:Repeater>
+                    </ul>
+                </li>
+                <li style="display:none"><a title="" class="sky-skin"><i class="far fa-bell"></i></a>
+                    <div class="dialouge notification" style="display: none;">
+                        <span>You have </span><a title="" href="#">
+                            <asp:Label ID="notificationlebel_count1" runat="server" Text="0"></asp:Label></a>
+                        <ul class="dropdown-menu extended notification">
+                            <li>
+                                <p>
+                                    You have #<asp:Label ID="notificationlebel_count2" runat="server" Text="0"></asp:Label>
+                                    new notifications
+                                </p>
+                            </li>
+                            <asp:Repeater ID="Repeater_Notificatiopn" OnItemCommand="Notification_onItemCommand"
+                                runat="server">
+                                <ItemTemplate>
+                                    <li><a href="#" onclick="UpdateView(<%# Eval("nid") %>)"><span class="<%# Eval("BackgroundClass") %>">
+                                        <i class="<%# Eval("IconClass") %>"></i></span>
+                                        <%# Eval("caption")%>
+                                        <span class="<%# Eval("BadgeClass") %>">
+                                            <%# Eval("NoofNotification")%></span> </a></li>
+                                    <input id="hd_notificationID" type="hidden" value="<%# Eval("nid") %>" />
+                                </ItemTemplate>
+                                <FooterTemplate>
+                                </FooterTemplate>
+                            </asp:Repeater>
+                        </ul>
+                        <a class="view-all" href="#">VIEW ALL NOTIFICATIONS</a>
+                    </div>
+                </li>
+                <li  style="display:none">
+                    <a title="" class="purple-skin">
+                        <i class="fa fa-comment-o"></i>
+                            <asp:Label ID="lblNewMessage" runat="server" Text="0"></asp:Label>
+                    </a>
+
+                    <div class="dialouge notification" style="display: none;">
+                        <ul class="dropdown-menu extended inbox">
+                            <li>
+                                <p>
+                                    You have #<asp:Label ID="lblMessageCount" runat="server" Text="0"></asp:Label>
+                                    new messages
+                                </p>
+                            </li>
+                            <asp:Repeater ID="RepMessage" runat="server" OnItemDataBound="RepMessage_ItemDataBound"
+                                OnItemCommand="RepMessage_ItemCommand">
+                                <ItemTemplate>
+                                    <li><a href='MessageDetail.aspx?msgid=<%# Convert.ToInt64(Eval("msgid")) * Convert.ToInt64(875473534674) %>'>
+                                        <span class="photo">
+                                            <img src="../img/avatar-mini.png" alt="avatar" runat="server" id="imgAvtar" />
+                                            <input type="hidden" runat="server" id="hidReg" value='<%# Eval("RegNo") %>' />
+                                        </span><span class="subject"><span class="from">
+                                            <%# Eval("LoginID") %></span> <span class="time">
+                                                <%# Eval("Date","{0:dd-MM-yyyy}") %></span> </span><span class="message">
+                                                    <%# Eval("Name") %>
+                                                </span></a></li>
+                                </ItemTemplate>
+                                <FooterTemplate>
+                                    <li><a href="mailbox.aspx">See all messages</a> </li>
+                                </FooterTemplate>
+                            </asp:Repeater>
+                        </ul>
+                    </div>
+                </li>
+                <li class="dropdownmenud"><a title="" class="red-skin"><i class="fa fa-cog"></i></a>
+                    <ul class="dropdown-menu dropdown-menu-right">
+                        <li><a id="addnew" runat="server" class="dropdown-toggle element"
+                            data-placement="bottom" target="_blank" data-toggle="tooltip" data-original-title="Add_New Member">
+                            <i class="icon-plus"></i>Add New Member</a></li>
+                        <%--<li><a class="dropdown-item" href="CompanySetting.aspx"><i class="far fa-edit"></i>Company Setting</a></li>
+                        <li><a class="dropdown-item" href="#"><i class="fas fa-inbox"></i>My Inbox</a></li>--%>
+                        <li><a class="dropdown-item" href="#myModalChangePass" data-toggle="modal" role="button"><i class="fas fa-key"></i>Change Password</a></li>
+                        <div class="dropdown-divider"></div>
+                        <li><a class="dropdown-item" href="logout.aspx"><i class="fas fa-sign-out-alt"></i>Logout</a> </li>
+                    </ul>
+                </li>
+                <li><a title="" id="toolFullScreen" class="pink-skin"><i class="fa fa-arrows-alt"></i></a></li>
+            </ul>
+        </div>
+    </div>
+    <!-- Top Bar -->
+    <header class="side-header light-skin opened-menu" >
+        <div class="admin-details">
+            <span>
+                <asp:Image runat="server" ID="userImg" alt="logo" style="width: 94px;"/></span>
+                <%-- <img src="Images/alps.png" height="76px" width="200px" alt="logo" class="center" /></a>--%>
+                <h3><asp:Label class="username" ID="userName" runat="server">Devendra</asp:Label></h3>
+                <h5 class="admin-status online">Online</h5>
+            
+
+        </div>
+
+       
+        <div class="menu-scroll">
+            <div class="side-menus" style="overflow-y:scroll; height:750px;">
+                <span>MAIN LINKS</span>
+                <nav>
+                     <UserControlMenu:CustomMenu ID="Coustome1" runat="server" />
+      
+                </nav>
+            </div>
+        </div>
+        <!-- Menu Scroll -->
+    </header>
+
+    
+     <footer>
+        <div class="container">
+             <p>Copyright &copy;  <%=DateTime.Now.Year %> <%=ConfigurationManager.AppSettings["titleBar"] %>. All rights reserved.</p> 
+            
+        </div>
+    </footer>
+    <!-- Vendor: Javascripts -->
+    <!-- Vendor: Angular, followed by our custom Javascripts -->
+    <script src="d_newdhr/js/angular.min.js"></script>
+    <script src="d_newdhr/js/angular-route.min.js"></script>
+
+    <!-- Our Website Javascripts -->
+    <script src="../Controler%20JS/SearchJScript.js" type="text/javascript"></script>
+    <script src="d_newdhr/js/app.js"></script>
+    <script src="d_newdhr/js/main.js"></script>
+    <script src="d_newdhr/js/common.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            "use strict";
+            //***** Side Menu *****//
+            $(".side-menus li.menu-item-has-children > a").on("click", function () {
+                $(this).parent().siblings().children("ul").slideUp();
+                $(this).parent().siblings().removeClass("active");
+                $(this).parent().children("ul").slideToggle();
+                $(this).parent().toggleClass("active");
+                return false;
+            });
+
+            //***** Side Menu Option *****//
+            $('.menu-options').on("click", function () {
+                $(".side-header.opened-menu").toggleClass('slide-menu');
+                $(".main-content").toggleClass('wide-content');
+                $("footer").toggleClass('wide-footer');
+                $(".menu-options").toggleClass('active');
+            });
+
+            /*** FIXED Menu APPEARS ON SCROLL DOWN ***/
+            $(window).scroll(function () {
+                var scroll = $(window).scrollTop();
+                if (scroll >= 10) {
+                    $(".side-header").addClass("sticky");
+                }
+                else {
+                    $(".side-header").removeClass("sticky");
+                    $(".side-header").addClass("");
+                }
+            });
+
+            $(".side-menus nav > ul > li ul li > a").on("click", function () {
+                $(".side-header").removeClass("slide-menu");
+                $(".menu-options").removeClass("active");
+            });
+
+            //***** Quick Stats *****//
+            $('.show-stats').on("click", function () {
+                $(".toggle-content").addClass('active');
+            });
+
+            //***** Quick Stats *****//
+            $('.toggle-content > span').on("click", function () {
+                $(".toggle-content").removeClass('active');
+            });
+
+            //***** Quick Stats *****//
+            $('.quick-links > ul > li > a').on("click", function () {
+                $(this).parent().siblings().find('.dialouge').fadeOut();
+                $(this).next('.dialouge').fadeIn();
+                return false;
+            });
+
+            $("html").on("click", function () {
+                $(".dialouge").fadeOut();
+            });
+            $(".quick-links > ul > li > a, .dialouge").on("click", function (e) {
+                e.stopPropagation();
+            });
+
+            //***** Toggle Full Screen *****//
+            function goFullScreen() {
+                var
+                    el = document.documentElement
+                  , rfs =
+                         el.requestFullScreen
+                      || el.webkitRequestFullScreen
+                      || el.mozRequestFullScreen
+                      || el.msRequestFullscreen
+
+                ;
+                rfs.call(el);
+            }
+            $("#toolFullScreen").on("click", function () {
+                goFullScreen();
+            });
+
+            //***** Side Menu *****//
+            $(function () {
+                $('.side-menus').slimScroll({
+                    height: '750px',
+                    wheelStep: 10,
+                    size: '2px'
+                });
+            });
+
+
+            $(".data-attributes span").peity("donut");
+        });
+    </script>
+
+
+
+
+<!------ Include the above in your HEAD tag ----------> 
+
+<script src="d_newdhr/js/jquery.dataTables.min.js"></script> 
+<script src="d_newdhr/js/dataTables.bootstrap4.min.js"></script> 
+<script>
+$(document).ready(function() {
+    $('#example').DataTable(
+        
+         {     
+
+      "aLengthMenu": [[5, 10, 25, -1], [5, 10, 25, "All"]],
+        "iDisplayLength": 5,
+        paging: True,
+        searching: True
+       } 
+        );
+} );
+
+
+function checkAll(bx) {
+  var cbs = document.getElementsByTagName('input');
+  for(var i=0; i < cbs.length; i++) {
+    if(cbs[i].type == 'checkbox') {
+      cbs[i].checked = bx.checked;
+    }
+  }
+}
+</script>
+<script>
+    $(document).ready(function () {
+
+        if ($.fn.dataTable.isDataTable('#example')) {
+            table = $('#example').DataTable();
+        }
+        else {
+            table = $('#example').DataTable({
+                paging: True,
+                searching: True
+            });
+        }
+
+    });
+
+
+
+</script>
+
+<!---------------------table------------------------->
+</body>
+</html>

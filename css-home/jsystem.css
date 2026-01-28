@@ -1,0 +1,457 @@
+/* JSYSTEM CSS // JOOMLA GENERIC STYLES
+*********************************************/
+body, .inner-page {
+	background-color: #f5f5f5;
+}
+body {
+	color: #535353;
+}
+#footer {
+	background-color: #2f2f2f;
+}
+#footer {
+	color: #d5d5d5;
+}
+#header {
+	height: 100px;
+}
+#header #logo a, #header a#logo {
+	line-height: 95px;
+	height:auto;
+}
+.logo-container #infocard {
+	width: 440px;
+}
+a:hover, .info_pop .buyit, .m_title, .smallm_title, .circle_title, .feature_box .title, .services_box .title, .latest_posts.default-style .hoverBorder:hover h6, .latest_posts.style2 ul.posts .title, .latest_posts.style3 ul.posts .title, .recentwork_carousel li .details h4, .acc-group.default-style > button, .acc-group.style3 > button:after, .acc-group.style3 > button:hover, .acc-group.style3 > button:hover:after, .screenshot-box .left-side h3.title, .vertical_tabs.tabbable .nav>li>a:hover, .vertical_tabs.tabbable .nav>li.active>a, .vertical_tabs.tabbable .nav>li.active>a>span, .vertical_tabs.tabbable .nav>li>a:hover>span, .statbox h4, .services_box.style2 .box .list li, body.component.transparent a, .shop.tabbable .nav li.active a, .product-list-item:hover .prod-details h3, .product-page .mainprice .PricesalesPrice > span, .cart_details .checkout, .vmCartModule .carttotal .total, .oldie .latest_posts.default-style .hoverBorder:hover h6 {
+	color: #cd2122;
+}
+header.style1, header.style2 #logo a, header.style2 a#logo, header.style3 #logo a, header.style3 a#logo, .tabs_style1 > ul.nav > li.active > a, header#header.style6 {
+	border-top: 3px solid #cd2122;
+}
+nav#main_menu > ul.sf-menu > li.active > a, nav#main_menu > ul.sf-menu > li > a:hover, nav#main_menu > ul.sf-menu > li:hover > a, .social-icons li a:hover, .how_to_shop .number, .action_box, .imgboxes_style1 .hoverBorder h6, .imgboxes_style1 .hoverborder h6, .feature_box.style3 .box:hover, .services_box .box:hover .icon, .latest_posts.default-style .hoverBorder h6, .recentwork_carousel li .details > .bg, .recentwork_carousel.style2 li a .details .plus, .gobox.ok, .hover-box:hover, .circlehover, .circlehover:before, .newsletter-signup input[type=submit], #mainbody .sidebar ul.menu li.active > a, #mainbody .sidebar ul.menu li a:hover, #map_controls, .hg-portfolio-sortable #portfolio-nav li a:hover, .hg-portfolio-sortable #portfolio-nav li.current a, .ptcarousel .controls > a:hover, .itemLinks span a:hover, .product-list-item .prod-details .actions a, .product-list-item .prod-details .actions input.addtocart-button, .product-list-item .prod-details .actions input.addtocart-button-disabled, .shop-features .shop-feature:hover, .btn-flat, .redbtn, .ca-more, ul.links li a, .title_circle, .title_circle:before, .br-next:hover, .br-previous:hover, .flex-direction-nav li a:hover, .iosSlider .item .caption.style1 .more:before, .iosSlider .item .caption.style1 .more:after, .iosSlider .item .caption.style2 .more, .nivo-directionNav a:hover, .portfolio_devices .more_details, #wowslider-container a.ws_next:hover, #wowslider-container a.ws_prev:hover, nav#main_menu > ul.sf-menu > li.active > .separator, nav#main_menu > ul.sf-menu > li > .separator:hover, nav#main_menu > ul.sf-menu > li:hover > .separator, #ctabutton, #logo.with-infocard #infocard {
+	background-color:#137211;
+}
+.iosSlider .item .caption.style2 .title_small, .nivo-caption, #wowslider-container .ws-title, .flex-caption {
+	border-left: 5px solid #cd2122;
+}
+.iosSlider .item .caption.style2.fromright .title_big, .iosSlider .item .caption.style2.fromright .title_small {
+	border-right: 5px solid #cd2122;
+}
+.action_box:before {
+	border-top-color:#cd2122;
+}
+.breadcrumbs li:after {
+	border-left-color:#cd2122;
+}
+.theHoverBorder:hover {
+	-webkit-box-shadow:0 0 0 5px #cd2122 inset;
+	-moz-box-shadow:0 0 0 5px #cd2122 inset;
+	box-shadow:0 0 0 5px #cd2122 inset;
+}
+.offline-page .containerbox {
+	border-bottom:5px solid #cd2122;
+}
+.offline-page .containerbox:after {
+	border-top: 20px solid #cd2122;
+}
+#ctabutton .trisvg path {
+	fill:#cd2122;
+}
+#page_header {
+	min-height:300px;
+}
+#page_header .bgback {
+	display:none;
+}
+body, h1, h2, h3, h4, h5, h6 {
+	font-family: 'Open Sans', 'Helvetica', Arial, serif;
+}
+div.pp_kalypso .ppt, .flex-caption, .nivo-caption, .info_pop .text, .playVideo, .textpop-style .texts > span, .ud_counter ul li, .video-container .captions .line, .newsletter-signup input[type=submit], .page-title, .subtitle, #sidebar .title, .shop-latest .tabbable .nav li a, .topnav > li > a, nav#main_menu > ul > li > a, .pricing_table .tb_header h4, .pricing_table .price, .process_box .number span, .shop-features .shop-feature, .shop-features .shop-feature > h4, .shop-features .shop-feature > h5 {
+	font-family: 'Lato', 'Helvetica', Arial, serif;
+}
+#header #logo img {
+	width:100%;
+	height:100%;
+	;
+}
+header#header.style7 #logo a, header#header.style7 a#logo {
+	width:176px;
+	margin-left:-88px;
+}
+header#header.style7 nav#main_menu {
+	margin-top:82px;
+}
+.newsletter-signup input[type="text"] {
+	width:90px;
+}
+@media (min-width: 1200px) {
+body.res1170 .newsletter-signup input[type="text"] {
+width:120px;
+}
+}
+.process_steps .step.intro {
+	background:#cd2122;
+}
+.process_steps .step.intro:after {
+	border-left-color:#cd2122;
+}
+.process_steps .step.step1 {
+	background:#5A5A5A;
+}
+.process_steps .step.step1:after {
+	border-left-color:#5A5A5A;
+}
+.process_steps .step.step2 {
+	background:#4A4A4A;
+}
+.process_steps .step.step2:after {
+	border-left-color:#4A4A4A;
+}
+.process_steps .step.step3 {
+	background:#3E3E3E;
+}
+.process_steps .step.step3:after {
+	border-left-color:#3E3E3E;
+}
+#action_box99 {
+	background-color:#CD2122
+}
+#css3panels {
+	height: 520px;
+}
+a:hover, .info_pop .buyit, .m_title, .smallm_title, .circle_title, .feature_box .title, .services_box .title, .latest_posts.default-style .hoverBorder:hover h6, .latest_posts.style2 ul.posts .title, .latest_posts.style3 ul.posts .title, .recentwork_carousel li .details h4, .acc-group.default-style > button, .acc-group.style3 > button:after, .acc-group.style3 > button:hover, .acc-group.style3 > button:hover:after, .screenshot-box .left-side h3.title, .vertical_tabs.tabbable .nav>li>a:hover, .vertical_tabs.tabbable .nav>li.active>a, .vertical_tabs.tabbable .nav>li.active>a>span, .vertical_tabs.tabbable .nav>li>a:hover>span, .statbox h4, .services_box.style2 .box .list li, body.component.transparent a, .shop.tabbable .nav li.active a, .product-list-item:hover .prod-details h3, .product-page .mainprice .PricesalesPrice > span, .cart_details .checkout, .vmCartModule .carttotal .total, .oldie .latest_posts.default-style .hoverBorder:hover h6 {
+	color:rgb(21, 122, 19);
+}
+.acc-group.style3 > button:hover, .acc-group.style3 > button:hover:after {
+	color:rgb(21, 122, 19) !important;
+}
+header.style1, header.style2 #logo a, header.style2 a#logo, header.style3 #logo a, header.style3 a#logo, .tabs_style1 > ul.nav > li.active > a {
+	border-top: 3px solid rgb(21, 122, 19);
+}
+nav#main_menu > ul > li.active > a, nav#main_menu > ul > li > a:hover, nav#main_menu > ul > li:hover > a, .social-icons li a:hover, .how_to_shop .number, .action_box, .imgboxes_style1 .hoverBorder h6, .imgboxes_style1 .hoverborder h6, .feature_box.style3 .box:hover, .services_box .box:hover .icon, .latest_posts.default-style .hoverBorder h6, .recentwork_carousel li .details > .bg, .recentwork_carousel.style2 li a .details .plus, .gobox.ok, .hover-box:hover, .circlehover, .circlehover:before, .newsletter-signup input[type=submit], #mainbody .sidebar ul.menu li.active a, #mainbody .sidebar ul.menu li a:hover, #map_controls, .hg-portfolio-sortable #portfolio-nav li a:hover, .hg-portfolio-sortable #portfolio-nav li.current a, .ptcarousel .controls > a:hover, .itemLinks span a:hover, .product-list-item .prod-details .actions a, .product-list-item .prod-details .actions input.addtocart-button, .product-list-item .prod-details .actions input.addtocart-button-disabled, .shop-features .shop-feature:hover, .btn-flat, a.btn.redbtn, .ca-more, ul.links li a, .title_circle, .title_circle:before, .br-next:hover, .br-previous:hover, .flex-direction-nav li a:hover, .iosSlider .item .caption.style1 .more:before, .iosSlider .item .caption.style1 .more:after, .iosSlider .item .caption.style2 .more, .nivo-directionNav a:hover, .portfolio_devices .more_details, #wowslider-container a.ws_next:hover, #wowslider-container a.ws_prev:hover {
+	background-color:rgb(21, 122, 19);
+}
+.action_box, .process_steps .step.intro {
+	background-color:rgb(21, 122, 19) !important;
+}
+.action_box:before {
+	border-top-color:rgb(21, 122, 19);
+}
+.process_steps .step.intro:after {
+	border-left-color:rgb(21, 122, 19);
+}
+.theHoverBorder:hover {
+	-webkit-box-shadow:0 0 0 5px rgb(21, 122, 19) inset;
+	-moz-box-shadow:0 0 0 5px rgb(21, 122, 19) inset;
+	box-shadow:0 0 0 5px rgb(21, 122, 19) inset;
+}
+.offline-page .containerbox {
+	border-bottom:5px solid rgb(21, 122, 19);
+}
+.offline-page .containerbox:after {
+	border-top: 20px solid rgb(21, 122, 19);
+}
+.breadcrumbs li:after {
+	border-left-color:rgb(21, 122, 19);
+}
+.iosSlider .item .caption.style2 .title_small, .nivo-caption, #wowslider-container .ws-title, .flex-caption {
+	border-left: 5px solid rgb(21, 122, 19);
+}
+.iosSlider .item .caption.style2.fromright .title_big, .iosSlider .item .caption.style2.fromright .title_small {
+	border-right: 5px solid rgb(21, 122, 19);
+}
+/* reset */
+html, body, div, span, applet, object, iframe, h1, h2, h3, h4, h5, h6, p, pre, a, abbr, acronym, address, big, cite, code, del, dfn, em, font, img, ins, kbd, q, s, samp, small, strike, strong, sub, sup, tt, var, b, u, i, center, dl, dt, dd, ol, ul, li, fieldset, form, label, legend, table, caption, tbody, tfoot, thead, tr, th, td {
+	border:0;
+	font-size:100%;
+	margin:0;
+	padding:0;
+}
+a {
+	outline:none;
+}
+table {
+	border-collapse:collapse;
+	border-spacing:0;
+}
+fieldset, img {
+	border:0;
+}
+img {
+	vertical-align:bottom;
+}
+del, ins {
+	text-decoration:none;
+}
+caption, th {
+	text-align:left;
+}
+h1, h2, h3, h4, h5, h6 {
+	font-size:100%;
+	font-weight:normal;
+}
+q:before, q:after {
+	content:'';
+}
+abbr, acronym {
+	border:0;
+	font-variant:normal;
+}
+sup, sub {
+	height:0;
+	line-height:1;
+	vertical-align:baseline;
+	_vertical-align:bottom;
+	position:relative;
+}
+sup {
+	bottom:1ex;
+}
+sub {
+	top:.5ex;
+}
+legend {
+	color:#000;
+}
+input, button, textarea, select, optgroup, option {
+	font-family:inherit;
+	font-size:inherit;
+	font-style:inherit;
+	font-weight:inherit;
+}
+input, button, textarea, select {
+	font-size:100%;
+}
+/**
+ * @copyright   Copyright (C) 2005 - 2012 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+ 
+/* System Messages */
+#system-message {
+	margin-bottom: 10px;
+	padding: 0;
+}
+#system-message > dt {
+	font-weight: bold;
+	display: none;
+}
+#system-message > dd {
+	margin: 0;
+	font-weight: bold;
+	text-indent: 30px;
+}
+#system-message > dd > ul {
+	color: #0055BB;
+	background-position: 4px top;
+	background-repeat: no-repeat;
+	margin-bottom: 10px;
+	list-style: none;
+	padding: 10px;
+	border-top: 3px solid #84A7DB;
+	border-bottom: 3px solid #84A7DB;
+}
+#system-message > dd > ul > li {
+	line-height: 1.5em;
+}
+/* System Standard Messages */
+#system-message > .message > ul {
+	background-color: #C3D2E5;
+	background-image: url(../images/notice-info.png);
+}
+/* System Error Messages */
+#system-message > .error > ul, #system-message > .warning > ul, #system-message > .notice > ul {
+	color: #c00;
+}
+#system-message > .error > ul {
+	background-color: #E6C0C0;
+	background-image: url(../images/notice-alert.png);
+	border-color: #DE7A7B;
+}
+/* System Warning Messages */
+#system-message > .warning > ul {
+	background-color: #E6C8A6;
+	background-image: url(../images/notice-note.png);
+	border-color: #FFBB00;
+}
+/* System Notice Messages */
+#system-message > .notice > ul {
+	background-color: #EFE7B8;
+	background-image: url(../images/notice-note.png);
+	border-color: #F0DC7E;
+}
+
+/**
+ * @copyright   Copyright (C) 2005 - 2012 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+ 
+/* Import project-level system CSS */
+@import url(system.css);
+/* Unpublished */
+.system-unpublished, tr.system-unpublished {
+	background: #e8edf1;
+	border-top: 4px solid #c4d3df;
+	border-bottom: 4px solid #c4d3df;
+}
+span.highlight {
+	background-color:#FFFFCC;
+	font-weight:bold;
+	padding:1px 4px;
+}
+.img-fulltext-float-right {
+	float: right;
+	margin-left: 10px;
+	margin-bottom: 10px;
+}
+.img-fulltext-float-left {
+	float: left;
+	margin-right: 10px;
+	margin-bottom: 10px;
+}
+.img-fulltext-float-none {
+}
+.img-intro-float-right {
+	float: right;
+	margin-left: 5px;
+	margin-bottom: 5px;
+}
+.img-intro-float-left {
+	float: left;
+	margin-right: 5px;
+	margin-bottom: 5px;
+}
+.img-intro-float-none {
+}
+/**
+ * @copyright   Copyright (C) 2005 - 2012 Open Source Matters, Inc. All rights reserved.
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+ 
+/* Form validation */
+.invalid {
+	border-color: #ff0000;
+}
+label.invalid {
+	color: #ff0000;
+}
+/* Buttons */
+#editor-xtd-buttons {
+	padding: 5px;
+}
+.button2-left, .button2-right, .button2-left div, .button2-right div {
+	float: left;
+}
+.button2-left a, .button2-right a, .button2-left span, .button2-right span {
+	display: block;
+	height: 22px;
+	float: left;
+	line-height: 22px;
+	font-size: 11px;
+	color: #666;
+	cursor: pointer;
+}
+.button2-left span, .button2-right span {
+	cursor: default;
+	color: #999;
+}
+.button2-left .page a, .button2-right .page a, .button2-left .page span, .button2-right .page span {
+	padding: 0 6px;
+}
+.page span {
+	color: #000;
+	font-weight: bold;
+}
+.button2-left a:hover, .button2-right a:hover {
+	text-decoration: none;
+	color: #0B55C4;
+}
+.button2-left a, .button2-left span {
+	padding: 0 24px 0 6px;
+}
+.button2-right a, .button2-right span {
+	padding: 0 6px 0 24px;
+}
+.button2-left {
+	background: url(../images/j_button2_left.png) no-repeat;
+	float: left;
+	margin-left: 5px;
+}
+.button2-right {
+	background: url(../images/j_button2_right.png) 100% 0 no-repeat;
+	float: left;
+	margin-left: 5px;
+}
+.button2-left .image {
+	background: url(../images/j_button2_image.png) 100% 0 no-repeat;
+}
+.button2-left .readmore, .button2-left .article {
+	background: url(../images/j_button2_readmore.png) 100% 0 no-repeat;
+}
+.button2-left .pagebreak {
+	background: url(../images/j_button2_pagebreak.png) 100% 0 no-repeat;
+}
+.button2-left .blank {
+	background: url(../images/j_button2_blank.png) 100% 0 no-repeat;
+}
+/* Tooltips
+div.tooltip {
+    float: left;
+    background: #ffc;
+    border: 1px solid #D4D5AA;
+    padding: 5px;
+    max-width: 200px;
+    z-index:13000;
+}
+ 
+div.tooltip h4 {
+    padding: 0;
+    margin: 0;
+    font-size: 95%;
+    font-weight: bold;
+    margin-top: -15px;
+    padding-top: 15px;
+    padding-bottom: 5px;
+    background: url(../images/selector-arrow.png) no-repeat;
+}
+ 
+div.tooltip p {
+    font-size: 90%;
+    margin: 0;
+}
+*/
+ 
+/* Caption fixes */
+/* Caption fixes */
+.img_caption .left {
+	float: left;
+	margin-right: 1em;
+}
+.img_caption .right {
+	float: right;
+	margin-left: 1em;
+}
+.img_caption .left p {
+	clear: left;
+	text-align: center;
+}
+.img_caption .right p {
+	clear: right;
+	text-align: center;
+}
+.img_caption {
+	text-align: center!important;
+}
+.img_caption.none {
+	margin-left:auto;
+	margin-right:auto;
+}
+/* Calendar */
+a img.calendar {
+	width: 16px;
+	height: 16px;
+	margin-left: 3px;
+	background: url(../images/calendar.png) no-repeat;
+	cursor: pointer;
+	vertical-align: middle;
+}

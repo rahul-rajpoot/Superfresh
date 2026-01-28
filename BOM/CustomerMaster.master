@@ -1,0 +1,667 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="CustomerMaster.master.cs"
+    Inherits="BOM_CustomerMaster" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=0, minimal-ui"/>
+    <meta name="description" content="MLM Software member backoffice"/>
+    <meta name="keywords" content="MLM Software"/>
+    <meta name="author" content="DKS"/>
+    <title><%=ConfigurationManager.AppSettings["titleBar"] %></title>
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i%7CQuicksand:300,400,500,700" rel="stylesheet" />
+    <!-- BEGIN VENDOR CSS-->
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/vendors.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/vendors/css/weather-icons/climacons.min.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/fonts/meteocons/style.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/fonts/font/css/all.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/vendors/css/charts/morris.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/vendors/css/charts/chartist.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/vendors/css/charts/chartist-plugin-tooltip.css" />
+    <!-- END VENDOR CSS-->
+    <!-- BEGIN MODERN CSS-->
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/app.css" />
+    <!-- END MODERN CSS-->
+    <!-- BEGIN Page Level CSS-->
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/core/menu/menu-types/vertical-menu-modern.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/core/colors/palette-gradient.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/fonts/simple-line-icons/style.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/fonts/line-awesome/css/line-awesome.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/core/colors/palette-gradient.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/pages/timeline.css" />
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/pages/dashboard-ecommerce.css" />
+    <!-- END Page Level CSS-->
+    <!-- BEGIN Custom CSS-->
+    <link rel="stylesheet" type="text/css" href="d_newcss/css/style.css" />
+    <!-- END Custom CSS-->
+    <!----JQUERY------->
+    <script src="../js/jquery-1.8.2.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/clipboard.js/1.5.3/clipboard.min.js"></script>
+<script type="text/javascript">
+
+    var clipboard = new Clipboard('.bbb');
+    clipboard.on('success', function (e) {
+        console.log(e);
+    });
+    clipboard.on('error', function (e) {
+        console.log(e);
+    });
+</script>
+
+    <style>
+        .input-error{
+            color:red;
+        }
+
+    </style>
+    <script>
+
+        var ViewstateUsername = '';
+        $(document).ready(function () {
+            ViewstateUsername = '<%= Session["MloginiD"]  %>';
+            
+        });
+        function NewPassword() {
+            pass = $("#<%=txt_p_new.ClientID%>").val();
+            if (pass == "") {
+                $('#div1_new').removeClass().addClass("control-group error");
+                $('#span1_new').removeClass().addClass("input-error tooltips");
+                $('#i1_new').removeClass().addClass("icon-exclamation-sign");
+                $('#span1_new').html("Please Enter Password");
+                return false;
+            }
+            if (pass.length <= 3) {
+                $('#div1_new').removeClass().addClass("control-group warning");
+                $('#span1_new').removeClass().addClass("input-warning tooltips");
+                $('#i1_new').removeClass().addClass("icon-warning-sign");
+                $('#span1_new').html("Password Should Be More Then 3 Latter");
+                return false;
+            }
+            else {
+                $('#div1_new').removeClass().addClass("control-group success");
+                $('#span1_new').removeClass().addClass("input-success tooltips");
+                $('#i1_new').removeClass().addClass("icon-ok");
+                $('#span1_new').html("");
+                return false;
+            }
+        }
+
+
+        function RepasswordP() {
+            repa = $("#<%=txt_p_re.ClientID%>").val();
+            pass = $("#<%=txt_p_new.ClientID%>").val();
+            if (pass != repa) {
+                $('#div1_repassword').removeClass().addClass("control-group error");
+                $('#span1_repassword').removeClass().addClass("input-error tooltips");
+                $('#i1_repassword').removeClass().addClass("icon-exclamation-sign");
+                $('#span1_repassword').html("RePassword Not Match");
+                return false;
+            }
+            if (repa.length <= 3) {
+                $('#div1_repassword').removeClass().addClass("control-group warning");
+                $('#span1_repassword').removeClass().addClass("input-warning tooltips");
+                $('#i1_repassword').removeClass().addClass("icon-warning-sign");
+                $('#span1_repassword').html("RePassword Not Match");
+                return false;
+            }
+            else {
+                $('#div1_repassword').removeClass().addClass("control-group success");
+                $('#span1_repassword').removeClass().addClass("input-success tooltips");
+                $('#i1_repassword').removeClass().addClass("icon-ok");
+                $('#span1_repassword').html("");
+                return false;
+            }
+        }
+
+
+        //______________________________________ Submit Button Change Password
+
+
+        function changepassword() {
+
+            if ($("span").hasClass("input-error")) {
+                $('#ErrorDiv_Popup').html(" <button data-dismiss='alert' class='close'>×</button>" + '<%=  MSG.Show("Remove_Error") %>' + "");
+                $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                $('#ErrorDiv_Popup').show();
+            }
+            else {
+                $('#ErrorDiv_Popup').hide();
+                updatePassword();
+            }
+
+        }
+        function updatePassword(Loginid) {
+            debugger;
+            var loginid = ViewstateUsername;
+            var oldpassword = $("#<%=txt_p_old.ClientID%>").val();
+            var newPassword = $("#<%=txt_p_new.ClientID%>").val();
+            var repassword = $("#<%=txt_p_re.ClientID%>").val();
+            if (oldpassword == "") {
+                $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button>Please Enter Previous Password");
+                $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                $('#ErrorDiv_Popup').show();
+                return false;
+            }
+
+            if (newPassword == "")
+            {
+                $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button>Please Enter New Password");
+                $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                $('#ErrorDiv_Popup').show();
+                return false;
+            }
+
+            if (newPassword != repassword) {
+                $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button>Re-Password Not Match");
+                $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                $('#ErrorDiv_Popup').show();
+                return false;
+            }
+
+
+            $.ajax({
+                type: "POST",
+                url: "../BOA/getData.asmx/UpdatePasswordMember",
+                data: "{loginid:'" + loginid + "',oldpassword:'" + oldpassword + "' ,newpassword:'" + newPassword + "'}",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: updatepasswordSuccess,
+                error: function (xhr, status, error) {
+                    $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button>" + '<%=  MSG.Show("Technical_Error") %>' + "");
+                    $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                    $('#ErrorDiv_Popup').show();
+                }
+
+            });
+
+            }
+
+            function updatepasswordSuccess(ResultUpdatePassword) {
+                var jsonData = ResultUpdatePassword.d;
+                debugger;
+                switch (ResultUpdatePassword.d) {
+                  
+                    case "false":
+                        $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button>" + '<%=  MSG.Show("Invalid_changes") %>' + "");
+                        $('#ErrorDiv_Popup').removeClass().addClass("alert alert-error");
+                        $('#ErrorDiv_Popup').show();
+                        break;
+                    case "true":
+                     //   document.getElementById("btSubmit").disabled = true;
+                        $('#ErrorDiv_Popup').html("<button data-dismiss='alert' class='close'>×</button> Congratulations, <strong" + ViewstateUsername + "</strong> Your have been Successfully Changed. !!");
+                        $('#ErrorDiv_Popup').removeClass().addClass("alert alert-success");
+                        $('#ErrorDiv_Popup').show();
+                        break;
+                }
+
+
+            }
+
+        function checkoldPassword(old_password) {
+            debugger;
+            var old_password = $("#<%=txt_p_old.ClientID%>").val();
+            $.ajax({
+                type: "POST",
+                url: "../BOA/getData.asmx/CheckOldPassword",
+                data: "{ loginid:'" + ViewstateUsername + "',oldpassword:'" + old_password + "'}",
+                contentType: "application/json; charset=utf-8",
+                dataType: "json",
+                success: checkoldPasswordSuccess,
+                error: function (xhr, status, error) {
+
+                }
+
+            });
+        }
+        function checkoldPasswordSuccess(Resultold) {
+            var jsonData = Resultold.d;
+            switch (Resultold.d) {
+                case "true":
+                    $('#div1_old').removeClass().addClass("control-group success");
+                    $('#span1_old').removeClass().addClass("input-success tooltips");
+                    $('#i1_old').removeClass().addClass("icon-ok");
+                    $('#span1_old').html("");
+                    break;
+                case "false":
+                    $('#div1_old').removeClass().addClass("control-group error");
+                    $('#span1_old').removeClass().addClass("input-error tooltips");
+                    $('#i1_old').removeClass().addClass("icon-exclamation-sign");
+                    $('#span1_old').html("Please Enter Correct Password");
+                    break;
+            }
+
+        }
+    </script>
+
+
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="vertical-layout vertical-menu-modern 2-columns   menu-expanded fixed-navbar" data-open="click" data-menu="vertical-menu-modern" data-col="2-columns">
+    <form id="form1" runat="server">
+
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        <div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+            <!-- fixed-top-->
+            <nav class="header-navbar navbar-expand-md navbar navbar-with-menu navbar-without-dd-arrow fixed-top navbar-semi-dark navbar-shadow">
+                <div class="navbar-wrapper">
+                    <div class="navbar-header">
+                        <ul class="nav navbar-nav flex-row position-relative">
+                            <li class="nav-item mobile-menu d-md-none mr-auto"><a class="nav-link nav-menu-main menu-toggle hidden-xs" href="#"><i class="ft-menu font-large-1"></i></a></li>
+                            <li class="nav-item mr-auto"><a class="navbar-brand" href="Default.aspx">
+                               <%-- <img class="brand-logo" alt="modern admin logo" src="d_newcss/images/logo/logo.png">--%>
+                                <asp:Image AlternateText="Image Not Found" class="brand-logo" ID="logo" runat="server" />
+                                <%--<h3 class="brand-text">ALPS SOFTECH</h3>--%>
+                            </a></li>
+                            <li class="nav-item d-none d-md-block nav-toggle"><a class="nav-link modern-nav-toggle pr-0" data-toggle="collapse"><i class="toggle-icon ft-toggle-right font-medium-3" data-ticon="ft-toggle-right"></i></a></li>
+                            <li class="nav-item d-md-none"><a class="nav-link open-navbar-container" data-toggle="collapse" data-target="#navbar-mobile"><i class="la la-ellipsis-v"></i></a></li>
+                        </ul>
+                    </div>
+                    <div class="navbar-container content">
+                        <div class="collapse navbar-collapse" id="navbar-mobile">
+                            <ul class="nav navbar-nav mr-auto float-left">
+                                <li class="nav-item d-none d-md-block"><a class="nav-link nav-link-expand open-d-div" href="#" data-toggle="tooltip" data-placement="top" title="" data-original-title="Share Refferal URL"><i class="ficon ft-share-2"></i></a></li>
+                                <li class="nav-item nav-search"><a class="nav-link nav-link-search" href="#"><i class="ficon ft-search"></i></a>
+                                    <div class="search-input">
+                                        <input class="input" type="text" placeholder="Search ...">
+                                    </div>
+                                </li>
+                            </ul>
+                            <ul class="nav navbar-nav float-right">
+
+                                <li class="dropdown dropdown-notification nav-item"><a class="nav-link nav-link-label" href="#" data-toggle="dropdown"><i class="ficon ft-bell"></i><span class="badge badge-pill badge-default badge-danger badge-default badge-up badge-glow">0</span></a>
+
+                                    <ul class="dropdown-menu dropdown-menu-media dropdown-menu-right">
+                                        <li class="dropdown-menu-header">
+                                            <h6 class="dropdown-header m-0"><span class="grey darken-2">Notifications</span></h6>
+                                            <span class="notification-tag badge badge-default badge-danger float-right m-0" id="ctl00_notificationlebel_count2">0</span>
+                                        </li>
+                                        <li class="scrollable-container media-list w-100"><a href="javascript:void(0)" style="display: none;">
+                                            <div class="media">
+                                                <div class="media-left align-self-center"><i class="ft-plus-square icon-bg-circle bg-cyan"></i></div>
+                                                <div class="media-body">
+                                                    <h6 class="media-heading">You have new order!</h6>
+                                                    <p class="notification-text font-small-3 text-muted">Lorem ipsum dolor sit amet, consectetuer elit.</p>
+                                                    <small>
+                                                        <time class="media-meta text-muted">30 minutes ago</time></small>
+                                                </div>
+                                            </div>
+                                        </a>
+
+                                        </li>
+                                        <li class="dropdown-menu-footer"><a class="dropdown-item text-muted text-center" href="javascript:void(0)">Read all notifications</a></li>
+                                    </ul>
+
+                                </li>
+                                <li class="dropdown dropdown-notification nav-item"><a class="nav-link nav-link-label" href="#" data-toggle="dropdown"><i class="ficon ft-mail"></i>
+                                    <asp:Label ID="lblNewMessage" runat="server" Text="0" CssClass="badge badge-pill badge-default badge-danger badge-default badge-up badge-glow"></asp:Label></a>
+
+                                    <ul class="dropdown-menu dropdown-menu-media dropdown-menu-right">
+                                        <li class="dropdown-menu-header">
+                                            <h6 class="dropdown-header m-0"><span class="grey darken-2">Messages</span></h6>
+                                            <span class="notification-tag badge badge-default badge-warning float-right m-0">
+                                                <asp:Label ID="lblMessageCount" runat="server" Text="0"></asp:Label></span>
+                                        </li>
+                                        <li class="scrollable-container media-list w-100">
+                                            <asp:Repeater ID="RepMessage" runat="server" OnItemDataBound="RepMessage_ItemDataBound">
+                                                <ItemTemplate>
+
+                                                    <a href="newMessageDetail.aspx?msgid=<%# Convert.ToInt64(Eval("msgid")) * Convert.ToInt64(875473534674) %>">
+                                                        <div class="media">
+                                                            <div class="media-left">
+                                                                <span class="avatar avatar-sm avatar-online rounded-circle">
+                                                                    <img src="" alt="avatar" runat="server" id="imgAvtar" />
+                                                                    <i></i></span>
+                                                            </div>
+                                                            <div class="media-body">
+                                                                <input type="hidden" runat="server" id="hidReg" value='<%# Eval("RegNo") %>' />
+                                                                <h6 class="media-heading"><%# Eval("Name") %></h6>
+                                                                <p class="notification-text font-small-3 text-muted"><%# Eval("LoginID") %></p>
+                                                                <small>
+                                                                    <time class="media-meta text-muted"><%# Eval("Date","{0:dd-MM-yyyy}") %></time></small>
+                                                            </div>
+                                                        </div>
+
+                                                    </a>
+                                                </ItemTemplate>
+                                                <FooterTemplate>
+                                                    </li>
+                  <li class="dropdown-menu-footer"><a class="dropdown-item text-muted text-center" href="newMailbox.aspx">Read all messages</a></li>
+                                                </FooterTemplate>
+                                            </asp:Repeater>
+                                    </ul>
+
+                                </li>
+
+                                <li class="dropdown dropdown-user nav-item">
+                                    <a class="dropdown-toggle nav-link dropdown-user-link" href="#" data-toggle="dropdown"><span class="mr-1">Hello,<span class="user-name text-bold-700"><asp:Label class="username" ID="userName" runat="server">ID</asp:Label></span></span><span class="avatar avatar-online"><asp:Image AlternateText="Image Not Found" ID="userImg" runat="server" /><i></i></span></a>
+                                    <div class="dropdown-menu dropdown-menu-right">
+                                        <a class="dropdown-item" href="ProfileEdit.aspx"><i class="ft-user"></i>Edit Profile</a>
+                                        <a class="dropdown-item" href="Mailbox.aspx"><i class="ft-mail"></i>My Inbox</a>
+                                        <a class="dropdown-item" data-toggle="modal" href="#myModal4" ><i class="fa fa-lock"></i>Change Password</a>
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item" href="logout.aspx"><i class="ft-power"></i>Logout</a>
+                                    </div>
+                                </li>
+                                <!--<li class="dropdown dropdown-language nav-item"><a class="dropdown-toggle nav-link" id="dropdown-flag" href="#" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"><i class="flag-icon flag-icon-in"></i><span class="selected-language"></span></a> </li>-->
+
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- ////////////////////////////////////////////////////////////////////////////-->
+
+            <div class="main-menu menu-fixed menu-dark menu-accordion menu-shadow" data-scroll-to-active="true">
+                <div class="main-menu-content">
+                    <ul class="navigation navigation-main" id="main-menu-navigation" data-menu="menu-navigation">
+                        <li class=" nav-item active"><a href="Default.aspx"><i class="la la-dashboard"></i><span class="menu-title">Dashboard</span></a></li>
+                         <li class=" nav-item"><a href="#"><i class="la la-user"></i><span class="menu-title">Code Manager</span></a>
+                            <ul class="menu-content" style="">
+                                <li class="is-shown"><a class="menu-item" href="RequestEvoucher.aspx">Purchase Codes</a> </li>
+                                <li class="is-shown"><a class="menu-item" href="list_kycvoucher.aspx">List Codes</a> </li>
+                            </ul>
+                        </li>
+                        <li class=" nav-item"><a href="#"><i class="la la-shopping-cart"></i><span class="menu-title">Shopping</span></a>
+                            <ul class="menu-content" style="">
+                                <li class="is-shown"><a class="menu-item" href="Sell2.aspx">Order Now </a></li>
+                                <li class="is-shown"><a class="menu-item" href="PurchaseList.aspx">Purchase List </a></li>
+                                <li class="is-shown"><a class="menu-item" href="Dispatchreport.aspx">Delivary Report</a></li>
+
+                            </ul>
+                        </li>
+                        <li class=" nav-item"><a href="#"><i class="la la-users"></i><span class="menu-title">Profile Manager</span></a>
+                            <ul class="menu-content" style="">
+                                <li class="is-shown"><a class="menu-item" href="../JoinMember.aspx" target="_blank">Sponsor New</a></li>
+                                <li class="is-shown"><a class="menu-item" href="ProfileEdit.aspx">Edit Profile</a></li>
+                                <li class="is-shown"><a class="menu-item" href="Profileview.aspx">View Profile</a></li>
+                                <li class="is-shown"><a class="menu-item" href="WelcomeLetter.aspx">Welcome Letter</a></li>
+                                <%--<li class="is-shown"><a class="menu-item" href="KYCfrm1.aspx">KYC Status</a></li>--%>
+                                <li class="is-shown"><a class="menu-item" href="upgradeaccount.aspx">Upgrade Account</a></li>
+                            </ul>
+                        </li>
+                        <li class=" nav-item"><a href="#"><i class="la la-sitemap"></i><span class="menu-title">Network Manager</span></a>
+                            <ul class="menu-content" style="">
+                                <li class="is-shown"><a class="menu-item" href="Binarytree.aspx">Matching Tree</a></li>
+                                <li class="is-shown"><a class="menu-item" href="Genealogy.aspx">My Structure</a></li>
+                                <li class="is-shown"><a class="menu-item" href="TeamList.aspx">Tree List</a></li>
+                                <li class="is-shown"><a class="menu-item" href="TeambusinessReport.aspx">Team Business</a></li>                                
+                            </ul>
+                        </li>
+                        <li class=" nav-item"><a href="#"><i class="la la-file-text"></i><span class="menu-title">Financial Report</span></a>
+                            <ul class="menu-content" style="">
+                                <li class="is-shown"><a class="menu-item" href="Payoutreport.aspx">Payout Report</a></li>
+                                <li class="is-shown"><a class="menu-item" href="Spayoutstatement.aspx">Payout Statement</a></li>
+                                <%--<li class="is-shown"><a class="menu-item" href="Payoutdeductionmbrwise.aspx">Payout Deduction</a></li>--%>
+                                <li class="is-shown"><a class="menu-item" href="Reciepttransaction.aspx">Payout Received</a></li>
+                                <%--<li class="is-shown"><a class="menu-item" href="TDSreportM.aspx">TDS Report</a></li>--%>
+                                <li class="is-shown"><a class="menu-item" href="RequestPayout.aspx">Withdraw Request</a></li>
+                            </ul>
+                        </li>
+                       <%-- <li class=" nav-item"><a href="Reward.aspx"><i class="la la-trophy"></i><span class="menu-title">Reward</span></a>
+                        </li>--%>
+                        <li class=" nav-item"><a href="#"><i class="la la-google-wallet"></i><span class="menu-title">Currency Wallet</span></a>
+                            <ul class="menu-content" style="">
+                                 <li class="is-shown"><a class="menu-item" href="Wallet.aspx?id=Summary">Wallet Summary</a></li>
+                                <li class="is-shown"><a class="menu-item" href="Wallet.aspx?id=Statement">Statement</a></li>
+                            </ul>
+                        </li>
+                        <li class=" nav-item"><a href="#"><i class="la la-support"></i><span class="menu-title">Message Center</span></a>
+                            <ul class="menu-content" style="">
+                                <li class="is-shown"><a class="menu-item" href="Mailbox.aspx">Inbox</a></li>
+                                <li class="is-shown"><a class="menu-item" href="compose.aspx">Compose Message </a></li>
+                                <li class="is-shown"><a class="menu-item" href="Sentmail.aspx">Sent Message</a></li>
+                            </ul>
+                        </li>
+                        <li class=" nav-item"><a href="SupportTickets.aspx"><i class="la la-ticket"></i><span class="menu-title">Ticket Generation</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            
+            <div class="full-screencolor " style="display: none;">
+                <div class="share-d-div">
+                    <div class="bg-d-alps">
+                        <div class="card-header">
+                            <h4 class="card-title" id="basic-layout-icons">Share Refferal URL</h4>
+                            <a class="heading-elements-toggle"><i class="la la-ellipsis-v font-medium-3"></i></a>
+                            <div class="heading-elements">
+                                <ul class="list-inline mb-0">
+                                    <li><a class="close-d"><i class="ft-x"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="card-content collapse show">
+                            <div class="card-body">
+                                <div class="form-body">
+                                    <div class="form-group">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control" id="referrallink" runat="server" placeholder="Share Refferal URL" name="rateperhour">
+                                            <div class="input-group-append">
+                                                <span class="input-group-text"><button type="button" class="fa fa-copy bbb" data-clipboard-action="copy" data-clipboard-target="#ctl00_ContentPlaceHolder1_referrallink" id="btn"><i class="fa fa-copy"></i></button></span>
+                                            </div>
+                                        </div>
+                                        <div class="input-group">
+                                            <ul class="copy-d-icon">
+                                                <li><a href="#" id="b_link" runat="server" class="bg-facebook"><i class="ft-facebook"></i></a></li>
+                                                <li><a href="#" id="go_link" runat="server" class="bg-google"><i class="la la-google-plus"></i></a></li>
+                                                <li><a href="#" id="tw_link" runat="server" class="bg-twitter"><i class="la la-twitter"></i></a></li>
+                                                <li><a href="#" class="bg-success"><i class="la la-whatsapp"></i></a></li>
+                                                <li><a href="#" class="bg-linkedin"><i class="la la-linkedin"></i></a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+             <div id="myModal4" class="modal fade bs-example-modal-sm" tabindex="-1" role="dialog"
+                        aria-labelledby="myModalLabel2" aria-hidden="true" aria-hidden="true" style="display: none;">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h4 id="myModalLabel2">Change Password</h4>
+                                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                                        ×</button>
+                                    
+                                </div>
+                                <div class="modal-body">
+                                    <div id="ErrorDiv_Popup">
+                                    </div>
+                                    <div class="form-horizontal">
+                                        <div id="div1_old" class="control-group">
+                                            <!--Border Color-->
+                                            <label class="control-label">
+                                                Previous Password.</label>
+                                            <div class="controls input-icon">
+                                                <!--Icon put within Textbox-->
+                                                <asp:TextBox ID="txt_p_old" onkeyup="checkoldPassword();" TextMode="Password" CssClass="col-12 form-control tooltips"
+                                                    runat="server" data-placement="right" data-original-title="Enter Previous Password"></asp:TextBox>
+                                                <span id="span1_old" data-original-title="please write a valid Previous Password">
+                                                    <!--Tooltip-->
+                                                    <i id="i1_old"></i>
+                                                    <!--Icon-->
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div id="div1_new" class="control-group">
+                                            <!--Border Color-->
+                                            <label class="control-label">
+                                                New Password</label>
+                                            <div class="controls input-icon">
+                                                <!--Icon put within Textbox-->
+                                                <asp:TextBox ID="txt_p_new" onkeyup="NewPassword();" CssClass="col-12 form-control tooltips" TextMode="Password"
+                                                    runat="server" data-placement="right" data-original-title="Enter New Password"></asp:TextBox>
+                                                <span id="span1_new" data-original-title="please write a valid New Password">
+                                                    <!--Tooltip-->
+                                                    <i id="i1_new"></i>
+                                                    <!--Icon-->
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div id="div1_repassword" class="control-group">
+                                            <!--Border Color-->
+                                            <label class="control-label">
+                                                Re-Password</label>
+                                            <div class="controls input-icon">
+                                                <!--Icon put within Textbox-->
+                                                <asp:TextBox ID="txt_p_re" onkeyup="RepasswordP();" CssClass="col-12 form-control tooltips" TextMode="Password"
+                                                    runat="server" data-placement="right" data-original-title="Enter Re-Password"></asp:TextBox>
+                                                <span id="span1_repassword" data-original-title="please write a valid Re-Password">
+                                                    <!--Tooltip-->
+                                                    <i id="i1_repassword"></i>
+                                                    <!--Icon-->
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="modal-footer">
+                                    <button class="btn btn-success" type="button" id="PasswordSubmit" onclick="javascrip:changepassword();">
+                                        <i class="icon-ok icon-white"></i>Change Password</button>
+                                    <button class="btn btn-danger" data-dismiss="modal" runat="server" type="button"
+                                        id="Button2">
+                                        <i class="icon-ban-circle icon-white"></i>Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder2" runat="server">
+            </asp:ContentPlaceHolder>
+
+            <!-- ////////////////////////////////////////////////////////////////////////////-->
+
+            <footer class="footer footer-static footer-light navbar-border navbar-shadow">
+                <p class="clearfix blue-grey lighten-2 text-sm-center mb-0 px-2">
+                    <span class="float-md-left d-block d-md-inline-block">Copyright  &copy; <%=System.DateTime.Now.Year %> <a class="text-bold-800 grey darken-2" href="#" target="_blank">Hicofi</a>, All rights reserved. </span></p>
+            </footer>
+
+            <!-- BEGIN VENDOR JS-->
+            <script src="d_newcss/vendors/js/vendors.min.js"></script>
+            <!-- BEGIN VENDOR JS-->
+
+            <!-- BEGIN PAGE VENDOR JS-->
+
+            <script src="d_newcss/vendors/js/charts/chartist.min.js"></script>
+            <script src="d_newcss/vendors/js/charts/chartist-plugin-tooltip.min.js"></script>
+            <script src="d_newcss/vendors/js/charts/raphael-min.js"></script>
+            <script src="d_newcss/vendors/js/charts/morris.min.js"></script>
+            <script src="d_newcss/vendors/js/timeline/horizontal-timeline.js"></script>
+
+
+
+
+            <script src="d_newcss/vendors/js/charts/chart.min.js"></script>
+            <!-- END PAGE VENDOR JS-->
+            <!-- BEGIN MODERN JS-->
+            <script src="d_newcss/js/core/app-menu.js"></script>
+            <script src="d_newcss/js/core/app.js"></script>
+            <script src="d_newcss/js/scripts/customizer.js"></script>
+            <!-- END MODERN JS-->
+            <!-- BEGIN PAGE LEVEL JS-->
+
+            <!-- END PAGE LEVEL JS-->
+
+
+
+
+            <script src="d_newcss/js/scripts/charts/chartjs/line/line.js"></script>
+            <script src="d_newcss/js/scripts/charts/chartjs/line/line-multi-axis.js"></script>
+
+            <script src="d_newcss/js/scripts/pages/dashboard-ecommerce.js"></script>
+            <!--------------------table ------------------------->
+            <script src="d_newcss/js/scripts/tables/components/jquery.dataTables.min.js"></script>
+            <script src="d_newcss/js/scripts/tables/components/dataTables.bootstrap4.min.js"></script>
+
+            <script>
+                $(document).ready(function () {
+                    $('#example').DataTable(
+
+                         {
+
+                             "aLengthMenu": [[5, 10, 25, -1], [5, 10, 25, "All"]],
+                             "iDisplayLength": 5
+                         }
+                        );
+                });
+
+
+                function checkAll(bx) {
+                    var cbs = document.getElementsByTagName('input');
+                    for (var i = 0; i < cbs.length; i++) {
+                        if (cbs[i].type == 'checkbox') {
+                            cbs[i].checked = bx.checked;
+                        }
+                    }
+                }
+            </script>
+
+
+            <!---------------------table------------------------->
+
+            <!-------------------------------------  Zoom ------------------------------------------------------->
+
+
+            <script src="d_newcss/js/scripts/zoom/xzoom.min.js"></script>
+            <script src="d_newcss/js/scripts/zoom/zooming.js"></script>
+
+
+            <!----------------------------------------End Zoom ----------------------------------------------->
+
+
+
+
+
+
+
+
+            <!--------------------Search Script----------------------->
+
+
+            <script src="../Controler JS/SearchJScript.js"></script>
+
+            <!--------------------End Search Script----------------------->
+
+
+            <script>
+
+                $('tr > td:gt(0)').filter(function () {
+                    return this.innerHTML.match(/^[0-9\s\.,]+$/);
+                }).css('text-align', 'right');
+
+
+
+            </script>
+
+            <script>
+                $(document).ready(function () {
+
+
+                    $(".open-d-div").click(function () {
+                        $(".full-screencolor").show();
+                    });
+
+                    $(".close-d").click(function () {
+                        $(".full-screencolor").hide();
+                    });
+
+                });
+            </script>
+
+
+        </div>
+    </form>
+</body>
+</html>

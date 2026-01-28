@@ -1,0 +1,187 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>  Hicofi </title>
+    <script src="../js/jquery-1.7.2.min.js" type="text/javascript"></script>
+    <style type="text/css">
+        body
+        {
+            background: #fff;
+            overflow: scroll;
+            color: #000;
+            font-family: Calibri;
+        }
+        .span12
+        {
+            width: 900px;
+        }
+        .widget
+        {
+            width: 900px;
+            height: auto;
+        }
+        .widget-title
+        {
+            display: none;
+        }
+        .row-fluid .span12 img
+        {
+            border-radius: 5px;
+        }
+        .space20
+        {
+        }
+        .invoice-list
+        {
+            width: 1000px;
+        }
+        ul.amounts
+        {
+            margin-left: 35px;
+            background: #ccc;
+            width: 265px;
+            border: 1px solid #000;
+            margin-top: -10px;
+            padding: 5px;
+            text-align: right;
+        }
+        .span4
+        {
+            width: 290px;
+            padding: 20px;
+            float: left;
+            text-align: left;
+        }
+        .table
+        {
+            width: 100%;
+            border: 1px solid #000;
+        }
+        td
+        {
+            padding: 5px;
+        }
+        thead
+        {
+            background: #ccc;
+            color: #000;
+            padding: 5px;
+        }
+        thead th
+        {
+            padding: 5px;
+        }
+        .pull-right
+        {
+            float: right;
+        }
+        .p_div
+        {
+            display: none;
+        }
+        .imgP
+        {
+        }
+        ul li
+        {
+            list-style: none;
+            margin-left: -40px;
+        }
+        h5
+        {
+            text-decoration: underline;
+            font-size: 18px;
+            margin: 0px;
+            font-family: cursive;
+            font-weight: 500;
+            text-transform: uppercase;
+        }
+    </style>
+    <style type="text/css">
+        .dataTables_length
+        {
+            display: none;
+        }
+        .dataTables_filter
+        {
+            display: none;
+        }
+        .dataTables_paginate paging_bootstrap pagination
+        {
+            display: none;
+        }
+        .paging_bootstrap
+        {
+            display: none;
+        }
+        .pagination
+        {
+            display: none;
+        }
+        .dataTables_info
+        {
+            display: none;
+        }
+        #print
+        {
+            display: none;
+        }
+        /*  this Button hide from ManageMsg.aspx (Edit Button)  "#Button1" BOA panel  */
+        #Button1
+        {
+            display: none;
+        }
+        /*  this Button hide from CategoryManage.aspx (Add Button)  "#Button3" BOA Panel */
+        #Button3
+        {
+            display: none;
+        }
+        a
+        {
+            text-decoration: none;
+            color: Black;
+            cursor: default;
+        }
+    </style>
+    <script>
+        jQuery(document).ready(function () {
+            $("a").removeAttr("href");
+            var loc = window.location.toString();
+            var params = loc.split('?')[1];
+            var iframe = document.getElementById("myIFrame");
+            iframe.src = iframe.src + '?' + params;
+        });   
+ 
+    </script>
+</head>
+<body bgcolor="white">
+    <div width="100%">
+        <iframe src="PrintWork.aspx" id="myIFrame" scrolling="no" style="height: 250px; border-style: hidden;"
+            frameborder="0" width="100%"></iframe>
+    </div>
+    <div id="d" align="center" style="text-align: center; vertical-align: middle; width: 99%">
+    </div>
+    <script language="javascript" type="text/javascript">
+
+
+
+
+        var str = window.opener.document.getElementById("printT").innerHTML;
+        document.getElementById("d").innerHTML = str;
+        document.getElementById("p").style.display = "none";
+
+        var i = document.writeln('<center><img id="imgP" src="../../images/but_print.gif" alt="Print" title="Print" onclick="javascript:return PriT();" /></center>');
+        document.getElementById("tdButton").appendChild(i);
+
+        function PriT() {
+            document.getElementById("imgP").style.display = "none";
+            window.print();
+        }
+    </script>
+    <center>
+        <img id="imgP" src="../img/print_f2.png" style="cursor: pointer; margin-top: 100px;"
+            alt="Print" title="Print" onclick="javascript:return PriT();" />
+    </center>
+    <br />
+</body>
+</html>

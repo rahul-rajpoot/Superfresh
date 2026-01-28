@@ -1,0 +1,239 @@
+/* CSS Document */
+
+/* CSS Document */
+html, body, p, blockquote, h1, h2
+{
+	margin: 0px;
+}
+body
+{
+	margin-top: 10px;
+	font: normal normal 10px Arial, Helvetica, sans-serif;
+	color: #000;
+}
+.main
+{
+	width: auto;
+	height: auto;
+	margin: auto;
+	border: solid 1px #333;
+	background:url(../images/watermark.jpg);
+}
+.top{
+	height:214px;
+	border-bottom:solid 1px #333;
+}
+.tLeft {
+	width:74.8%;
+	border-right:solid 1px #333;
+	float:left
+}
+.logo {
+	height:100px;
+	border-bottom:solid 1px #333;
+	text-align:center;
+	padding-top:8px;
+	color:#1e1a65;
+	font-size:1.6em;
+	font-weight:bold
+}
+.fontP8 {
+	font-size:.8em;
+	color:#302b93
+}
+.stuDetails {
+	height:100px;
+	font-size:1.2em;
+	height:105px;
+}
+.tRight {
+	width:25%;
+	float:left
+}
+.tRight2 {
+	width:24%;
+	float:left;
+	height:45px
+}
+.tRTop {
+	height:44px;
+	border-bottom:solid 1px #333;
+	font-size:1.2em
+}
+.tRPhoto {
+	height:163px;
+	padding-top:5px;
+	text-align:center
+}
+.photo {
+	height:110px;
+	width:82px;
+	border:solid 1px #999;
+	margin:auto;
+}
+.stuSig {
+	height:33px;
+	width:167px;
+	background:#fff;
+	margin:auto;
+	margin-top:3px;
+}
+.examCenter {
+	height:auto;
+	overflow:auto;
+	border-bottom:solid 1px #333;
+	font-size:1.2em
+}
+.papers {
+	height:auto;
+	width:auto;
+	overflow:auto;
+	border-bottom:solid 1px #333;
+	clear:both
+}
+.sectionL {
+	height:auto;
+	float:left;
+	width:49%;
+	padding-left:.5%;
+	font-size:1.1em;
+	/*border-right:dotted 1px #333;*/
+}
+.sectionR {
+	height:auto;
+	float:right;
+	width:49.3%;
+	padding-left:5px;
+	font-size:1.1em;
+	/*border-left:dotted 1px #333;*/
+}
+.papers h2 {
+	font-style:italic;
+	font-weight:bold;
+	font-size:1.1em
+}
+.examSign {
+	height:auto;
+	width:auto;
+	overflow:auto;
+	border-bottom:solid 1px #333;
+	clear:both
+}
+.footer {
+	height:15px;
+	text-align:center;
+	font-size:1.1em;
+	color:#930;
+	clear:both;
+}
+
+/* for div based form layouts to be implemented */
+
+.div_form
+{
+	width: auto;
+	height: auto;
+	margin: auto;
+	font: 1em Arial, Helvetica, sans-serif
+}
+.div_form .row, .div_form .row_auto
+{
+	width: 100%;
+	height: 22px;
+	clear: both;
+}
+.div_form .row_auto
+{
+	height: auto !important;
+}
+
+/* div based form - left column */
+
+.div_form .row .left10, .div_form .row_auto .left10
+{
+	width: 9%;
+}
+.div_form .row .left20, .div_form .row_auto .left20
+{
+	width: 19%;
+}
+.div_form .row .left25, .div_form .row_auto .left25
+{
+	width: 24%;
+}
+.div_form .row .left30, .div_form .row_auto .left30
+{
+	width: 29%;
+}
+.div_form .row .left40, .div_form .row_auto .left40
+{
+	width: 39%;
+}
+
+/* div based form - right column */
+
+.div_form .row .right60, .div_form .row_auto .right60
+{
+	width: 59%;
+}
+.div_form .row .right70, .div_form .row_auto .right70
+{
+	width: 68%;
+}
+.div_form .row .right75, .div_form .row_auto .right75
+{
+	width: 73%;
+}
+.div_form .row .right80, .div_form .row_auto .right80
+{
+	width: 78%;
+}
+.div_form .row .left10, .div_form .row_auto .left10, .div_form .row .left20, .div_form .row .left25, .div_form .row_auto .left25, .div_form .row_auto .left20, .div_form .row .left30, .div_form .row_auto .left30, .div_form .row .left40, .div_form .row_auto .left40, .div_form .row .right60, .div_form .row_auto .right60, .div_form .row .right70, .div_form .row_auto .right70, .div_form .row .right75, .div_form .row_auto .right75, .div_form .row .right80, .div_form .row_auto .right80
+{
+	height: 19px;
+	float: left;
+	text-align: left;
+	padding:3px 0px 0px .95%
+}
+
+/* auto */
+
+.div_form .row_auto .left10, .div_form .row_auto .left20, .div_form .row_auto .left25, .div_form .row_auto .left30, .div_form .row_auto .left40, .div_form .row_auto .right60, .div_form .row_auto .right70, .div_form .row_auto .right75, .div_form .row_auto .right80
+{
+	height: auto !important;
+	padding:3px 0px 3px .95%
+}
+
+/* extra */
+.bold {
+	font-weight:bold	
+}
+.lessPad
+{
+	padding-top:1px !important
+}
+.tPad5
+{
+	padding-top:5px
+}
+.size1P2{
+	font-size:1.2em;
+}
+.conExamStamp {
+	height:38px;
+	font-size:1em;
+	font-weight:bold;
+	text-align:center
+}
+.hide 
+{
+	display:none
+}
+.borRightDot 
+{
+	border-right:dotted 1px #999 !important;
+}
+.pgBreakAfter, tr 
+{
+	page-break-after:always !important	
+}

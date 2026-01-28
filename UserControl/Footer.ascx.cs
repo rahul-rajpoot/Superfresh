@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+
+public partial class UserControl_Footer : System.Web.UI.UserControl
+{
+
+    public string webLocalRoot = System.Configuration.ConfigurationManager.AppSettings["webLocalRoot"];
+    public string webRoot = System.Configuration.ConfigurationManager.AppSettings["webRoot1"];
+
+    protected void Page_Load(object sender, EventArgs e)
+    {
+
+    }
+}
